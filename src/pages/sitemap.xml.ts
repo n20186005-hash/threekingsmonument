@@ -1,36 +1,21 @@
 import type { APIRoute } from 'astro';
 import { siteConfig } from '../config';
+import { htmlLang, languagesList } from '../i18n/ui';
+import { topicRoutes } from '../data/topicRoutes';
 import { expansion } from '../data/expansion';
 
 const base = siteConfig.domain;
-const langs = ['th', 'en', 'zh'] as const;
-
-// Home pages: every language + x-default (→ English).
-const home: { loc: string; alts: { hreflang: string; href: string }[] }[] = langs.map((l) => ({
-  loc: `${base}/${l}/`,
-  alts: [
-    ...langs.map((a) => ({ hreflang: a, href: `${base}/${a}/` })),
-    { hreflang: 'x-default', href: `${base}/en/` },
-  ],
+const paths = ['', ...Object.keys(topicRoutes), 'explore', ...expansion.map(p => `explore/${p.slug}`), 'sources', 'editorial-policy'];
+const urls = languagesList.flatMap(lang => paths.map(path => {
+  const suffix = path ? `${path}/` : '';
+  return {
+    loc: `${base}/${lang}/${suffix}`,
+    alts: [
+      ...languagesList.map(locale => ({ hreflang: htmlLang[locale], href: `${base}/${locale}/${suffix}` })),
+      { hreflang: 'x-default', href: `${base}/en/${suffix}` },
+    ],
+  };
 }));
-
-// English-only deep-dive pages (translations pending).
-const subpages = ['history', 'visiting-guide', 'nearby-attractions', 'explore', ...expansion.map(p => `explore/${p.slug}`)].map((slug) => ({
-  loc: `${base}/en/${slug}/`,
-  alts: slug === 'explore' || slug.startsWith('explore/')
-    ? [...langs.map(l=>({hreflang:l,href:`${base}/${l}/${slug}/`})),{hreflang:'x-default',href:`${base}/en/${slug}/`}]
-    : [{ hreflang: 'en', href: `${base}/en/${slug}/` },{ hreflang: 'x-default', href: `${base}/en/${slug}/` }],
-}));
-
-const translatedSubpages = ['th','zh'].flatMap(lang => ['explore', ...expansion.map(p=>`explore/${p.slug}`)].map(slug=>({
-  loc:`${base}/${lang}/${slug}/`,
-  alts:[...langs.map(l=>({hreflang:l,href:`${base}/${l}/${slug}/`})),{hreflang:'x-default',href:`${base}/en/${slug}/`}],
-})));
-const infoPages = langs.flatMap(lang => ['sources', 'editorial-policy'].map(slug => ({
-  loc: `${base}/${lang}/${slug}/`,
-  alts: [...langs.map(l => ({ hreflang: l, href: `${base}/${l}/${slug}/` })), { hreflang: 'x-default', href: `${base}/en/${slug}/` }],
-})));
-const urls = [...home, ...subpages, ...translatedSubpages, ...infoPages];
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"

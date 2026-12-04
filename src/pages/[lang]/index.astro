@@ -31,8 +31,7 @@ if (!requested || !languagesList.includes(requested as Lang)) {
 }
 
 const { lang, messages } = await getI18n(Astro.url);
-// English-only deep-dive sub-pages (history / visiting-guide / nearby-attractions).
-const topics = lang === 'en' ? (messages as any).topics : null;
+const topics = (messages as any).topics;
 const nearbyHeading = {th:'เที่ยวชมสถานที่ใกล้อนุสาวรีย์สามกษัตริย์',en:'Explore nearby Chiang Mai attractions',zh:'探索三王纪念碑周边景点'}[lang];
 const nearbyIntro = {th:'พิพิธภัณฑ์ วัด และสถานที่สำคัญในเมืองเก่า พร้อมข้อมูลการเดินทางเฉพาะแห่ง',en:'Museums, temples and historic places around the Old City, each with its own route and map.',zh:'精选古城博物馆、寺庙与历史景点，查看独立游览路线和地图。'}[lang];
 const nearbySlugs = ['wat-inthakhin-sadue-mueang', 'wat-duang-di', 'wat-muen-larn', 'wat-saen-fang', 'chansom-memorial-bridge', 'wat-ket-karam', 'chiang-mai-city-arts-cultural-centre', 'lanna-folklife-museum', 'wat-chedi-luang', 'wat-phra-singh', 'tha-phae-gate', 'wat-chiang-man'];
@@ -78,16 +77,16 @@ const weather = await getWeather();
           <h2>{topics.linksHeading}</h2>
           <ul class="guides-grid">
             <li>
-              <a href="/en/history/"><strong>{topics.history.h1}</strong><span>{topics.history.intro}</span></a>
+              <a href={`/${lang}/history/`}><strong>{topics.history.h1}</strong><span>{topics.history.intro}</span></a>
             </li>
             <li>
-              <a href="/en/visiting-guide/"><strong>{topics.visitingGuide.h1}</strong><span>{topics.visitingGuide.intro}</span></a>
+              <a href={`/${lang}/visiting-guide/`}><strong>{topics.visitingGuide.h1}</strong><span>{topics.visitingGuide.intro}</span></a>
             </li>
             <li>
-              <a href="/en/nearby-attractions/"><strong>{topics.nearbyAttractions.h1}</strong><span>{topics.nearbyAttractions.intro}</span></a>
+              <a href={`/${lang}/nearby-attractions/`}><strong>{topics.nearbyAttractions.h1}</strong><span>{topics.nearbyAttractions.intro}</span></a>
             </li>
             <li>
-              <a href="/en/explore/"><strong>Explore Old City guides</strong><span>Nearby museums, temples, markets, heritage walks and practical visitor plans.</span></a>
+              <a href={`/${lang}/explore/`}><strong>{nearbyHeading}</strong><span>{nearbyIntro}</span></a>
             </li>
           </ul>
         </div>

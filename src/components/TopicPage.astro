@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import type { Lang } from '../i18n/ui';
 import { siteConfig } from '../config';
 
 interface Topic {
@@ -16,15 +17,21 @@ interface Topic {
 interface Props {
   topic: Topic;
   messages: any;
+  lang?: Lang;
 }
-const { topic, messages } = Astro.props;
+const { topic, messages, lang = "en" } = Astro.props;
 const base = siteConfig.domain;
+const labels = {
+  en: { breadcrumb: 'Breadcrumb', faq: 'Frequently asked questions', guides: 'More guides', map: 'Open the Three Kings Monument on Google Maps' },
+  th: { breadcrumb: 'เส้นทางหน้าเว็บ', faq: 'คำถามที่พบบ่อย', guides: 'คู่มือเพิ่มเติม', map: 'เปิดแผนที่อนุสาวรีย์สามกษัตริย์' },
+  zh: { breadcrumb: '页面路径', faq: '常见问题', guides: '更多游览指南', map: '在地图上查看三王纪念碑' },
+}[lang];
 
 const breadcrumb = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Three Kings Monument', item: `${base}/en/` },
+    { '@type': 'ListItem', position: 1, name: siteConfig.name[lang], item: `${base}/${lang}/` },
     { '@type': 'ListItem', position: 2, name: topic.h1, item: Astro.url.href },
   ],
 };
@@ -39,24 +46,25 @@ const webPage = {
 ---
 
 <BaseLayout
-  lang="en"
+  lang={lang}
   title={topic.title}
   description={topic.description}
   faqs={topic.faqs}
-  alternateLocales={['en']}
 >
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumb)} />
   <script type="application/ld+json" set:html={JSON.stringify(webPage)} />
-  <Header lang="en" messages={messages} />
+  <Header lang={lang} messages={messages} />
   <main class="topic-page">
     <article>
-      <nav class="topic-breadcrumb" aria-label="Breadcrumb">
-        <a href="/en/">Three Kings Monument</a>
+      <nav class="topic-breadcrumb" aria-label={labels.breadcrumb}>
+        <a href={`/${lang}/`}>{siteConfig.name[lang]}</a>
         <span aria-hidden="true">›</span>
         <span>{topic.h1}</span>
       </nav>
       <h1>{topic.h1}</h1>
       <p class="topic-intro">{topic.intro}</p>
+      <img class="my-5 rounded-xl" src="/gallery/three-kings-monument-1.jpg" alt={siteConfig.name[lang]} loading="lazy" />
+      <p class="mb-6"><a class="underline" href={siteConfig.mapsUrl}>{labels.map}</a></p>
 
       {topic.sections.map((s) => (
         <section class="topic-section">
@@ -65,8 +73,8 @@ const webPage = {
         </section>
       ))}
 
-      <section class="topic-faq" aria-label="Frequently asked questions">
-        <h2>Frequently asked questions</h2>
+      <section class="topic-faq" aria-label={labels.faq}>
+        <h2>{labels.faq}</h2>
         {topic.faqs.map((f) => (
           <details>
             <summary>{f.q}</summary>
@@ -75,8 +83,8 @@ const webPage = {
         ))}
       </section>
 
-      <section class="topic-related" aria-label="Related guides">
-        <h2>More guides</h2>
+      <section class="topic-related" aria-label={labels.guides}>
+        <h2>{labels.guides}</h2>
         <ul class="topic-related-grid">
           {topic.related.map((r) => (
             <li>
@@ -88,7 +96,7 @@ const webPage = {
       </section>
     </article>
   </main>
-  <Footer lang="en" messages={messages} />
+  <Footer lang={lang} messages={messages} />
 </BaseLayout>
 
 <style>

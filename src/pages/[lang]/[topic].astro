@@ -1,0 +1,16 @@
+---
+import { getI18n } from '../../i18n/ui';
+import { topicRoutes } from '../../data/topicRoutes';
+import TopicPage from '../../components/TopicPage.astro';
+
+export const prerender = true;
+export function getStaticPaths() {
+  return ['th', 'zh'].flatMap(lang => Object.entries(topicRoutes).map(([topic, key]) => ({
+    params: { lang, topic },
+    props: { key },
+  })));
+}
+const { lang, messages } = await getI18n(Astro.url);
+const topic = (messages as any).topics[Astro.props.key];
+---
+<TopicPage topic={topic} messages={messages} lang={lang} />
