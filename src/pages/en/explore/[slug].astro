@@ -8,6 +8,7 @@ import { placeDetails } from '../../../data/placeDetails';
 import { placeAddresses, threeKingsMeetingPoint } from '../../../data/placeAddresses';
 import { photoSources, otherPhotoSources } from '../../../data/photoSources';
 import { visitorFacts } from '../../../data/visitorFacts';
+import { relatedPlaces } from '../../../data/relatedPlaces';
 import { siteConfig } from '../../../config';
 export const prerender = true;
 export function getStaticPaths() { return expansion.map(item => ({ params: { slug: item.slug }, props: { item } })); }
@@ -22,7 +23,7 @@ const photoSource = photoSources[item.slug] ? `https://commons.wikimedia.org/wik
 const maps = item.kind === 'place'
   ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${item.name}, ${address}`)}`
   : siteConfig.mapsUrl;
-const nearby = expansion.filter(p => p.slug !== item.slug && p.kind === 'place').slice(0, 4);
+const nearby = relatedPlaces(item.slug);
 const faq = [
   { q: `How do I find ${item.name}?`, a: item.kind === 'place' ? `Use the destination-specific Google Maps link below and check the listing before travel.` : `Begin at Three Kings Monument on Phra Pokklao Road and follow the route suggested in this guide.` },
   { q: 'Are opening hours and admission guaranteed?', a: 'No. Hours, tickets, religious ceremonies and events may change. Check with the individual venue or on-site notices before visiting.' },

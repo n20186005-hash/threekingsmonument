@@ -7,6 +7,7 @@ import { expansion } from '../../../data/expansion';
 import { thTranslations, zhTranslations } from '../../../data/translated';
 import { photoSources, otherPhotoSources } from '../../../data/photoSources';
 import { visitorFacts } from '../../../data/visitorFacts';
+import { relatedPlaces } from '../../../data/relatedPlaces';
 import { siteConfig } from '../../../config';
 import { placeAddresses, threeKingsMeetingPoint } from '../../../data/placeAddresses';
 export const prerender = true;
@@ -74,7 +75,7 @@ const faq = [{q:shared.faq1,a:shared.faqA1},{q:shared.faq2,a:shared.faqA2}];
       <section><h2 class="text-2xl font-bold mb-3">{lang==='th'?'รีวิวและประสบการณ์ผู้เยี่ยมชม':'游客评价与近期体验'}</h2><p>{lang==='th'?`อ่านรีวิวล่าสุดของ ${t.name} บน Google Maps เพื่อดูสภาพการเข้าชมและความสะดวกในช่วงปัจจุบัน คะแนนและจำนวนรีวิวเปลี่ยนแปลงได้`:`建议在 Google 地图查看${t.name} 的最新游客评价，重点关注近期开放情况、人流与设施体验。评价列表显示当前评分和评价数量。`}</p><a class="underline text-amber-800 font-semibold" href={mapUrl} target="_blank" rel="noopener noreferrer">{labels.map} ↗</a></section>
       <section><h2 class="text-2xl font-bold mb-3">{labels.nav}</h2><p>{lang==='th'?'ที่อยู่หรือจุดเริ่มต้น: ':'具体地址或集合起点：'}{address}</p><p class="mt-3">{shared.transport}</p><a class="underline text-amber-800 font-semibold" href={mapUrl} target="_blank" rel="noopener noreferrer">{labels.map} ↗</a></section>
       <section><h2 class="text-2xl font-bold mb-4">{labels.faq}</h2>{faq.map(f=><details class="border rounded-lg p-4 mb-3"><summary class="font-semibold cursor-pointer">{f.q}</summary><p class="mt-3">{f.a}</p></details>)}</section>
-      <section><h2 class="text-2xl font-bold mb-4">{labels.related}</h2><ul class="grid sm:grid-cols-2 gap-3">{expansion.filter(x=>x.kind==='place'&&x.slug!==item.slug).slice(0,4).map(p=><li class="border rounded-lg p-4"><a class="text-amber-800 underline font-semibold" href={`/${lang}/explore/${p.slug}/`}>{(lang==='th'?thTranslations:zhTranslations)[p.slug].name}</a></li>)}</ul><a class="underline mt-4 inline-block" href={`/${lang}/explore/`}>{labels.all}</a></section>
+      <section><h2 class="text-2xl font-bold mb-4">{labels.related}</h2><ul class="grid sm:grid-cols-2 gap-3">{relatedPlaces(item.slug).map(p=><li class="border rounded-lg p-4"><a class="text-amber-800 underline font-semibold" href={`/${lang}/explore/${p.slug}/`}>{(lang==='th'?thTranslations:zhTranslations)[p.slug].name}</a></li>)}</ul><a class="underline mt-4 inline-block" href={`/${lang}/explore/`}>{labels.all}</a></section>
       <section class="text-sm text-slate-600 border-t pt-5"><h2 class="font-bold text-base mb-2">{labels.source}</h2>{visitor && <p><a class="underline" href={visitor.source}>{lang === "th" ? "กรมการท่องเที่ยว" : "泰国旅游厅"}</a></p>}<a class="underline" href="https://www.chiangmai.go.th/english/index.php/welcome/tourism">{lang==='th'?'ข้อมูลท่องเที่ยวจังหวัดเชียงใหม่':'清迈府旅游资料'}</a> · <a class="underline" href="https://cmocity.com/">City Heritage Centre</a></section>
     </article>
   </main><Footer lang={lang} messages={messages}/>

@@ -1,5 +1,7 @@
 /** Location-specific street addresses and route locations for expanded visitor pages. */
 export const placeAddresses: Record<string, string> = {
+  "wat-duang-di": "Phra Pok Klao Road, Si Phum, Chiang Mai 50200",
+  "wat-ket-karam": "Charoen Rat Road, Wat Ket, Chiang Mai 50000",
   'wat-inthakhin-sadue-mueang': 'Phra Pok Klao Road, Si Phum, Mueang Chiang Mai, Chiang Mai 50200, Thailand',
   "chiang-mai-city-arts-cultural-centre": "Prapokklao Road, Si Phum, Mueang Chiang Mai, Chiang Mai 50200, Thailand",
   "lanna-folklife-museum": "Prapokklao Road, Si Phum, Mueang Chiang Mai, Chiang Mai 50200, Thailand",
