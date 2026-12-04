@@ -18,7 +18,7 @@ const {messages} = await getI18n(Astro.url);
 const t = (lang === 'th' ? thTranslations : zhTranslations)[item.slug];
 const visitor = visitorFacts[item.slug];
 const address = item.kind === 'place' ? placeAddresses[item.slug] : threeKingsMeetingPoint;
-const mapUrl = item.kind === 'place' ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${item.name}, ${address}`)}` : siteConfig.mapsUrl;
+const mapUrl = item.kind === 'place' ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.query ?? `${item.name}, ${address}`)}` : siteConfig.mapsUrl;
 const imageFile = otherPhotoSources[item.slug]?.file ?? `${item.slug}.jpg`;
 const image = item.kind === 'place' ? `/explore/${imageFile}` : '/gallery/three-kings-monument-1.jpg';
 const imageSource = photoSources[item.slug] ? `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(photoSources[item.slug].replaceAll(' ', '_'))}` : otherPhotoSources[item.slug]?.source;
@@ -47,7 +47,13 @@ const shared = lang === 'th' ? {
   fee:'门票与优惠条件请以各场馆公告为准',
   faq1:'如何核实开放时间？',faqA1:'出发当天查看景点官网或现场公告，活动、维修及宗教仪式可能改变开放安排。',faq2:'可以和三王纪念碑安排在一起吗？',faqA2:'可以，按推荐路线串联，并根据天气、时间和步行能力调整。',
 };
-const faq = [{q:shared.faq1,a:shared.faqA1},{q:shared.faq2,a:shared.faqA2}];
+const faq = [
+  {q:shared.faq1,a:shared.faqA1},
+  {q:shared.faq2,a:shared.faqA2},
+  {q:lang === 'th' ? 'เดินทางไปอย่างไร?' : '怎样前往？',a:t.route},
+  {q:lang === 'th' ? 'ควรเริ่มชมอะไร?' : '先看什么？',a:t.focus},
+  {q:lang === 'th' ? 'ถ่ายรูปจากตรงไหนดี?' : '在哪儿拍照？',a:t.photo},
+];
 ---
 <BaseLayout lang={lang} title={`${t.name} | ${lang==='th'?'คู่มือเชียงใหม่':'清迈旅游指南'}`} description={t.intro} faqs={faq} alternateLocales={['th','zh','en']}>
   <Header lang={lang} messages={messages}/>
@@ -73,7 +79,7 @@ const faq = [{q:shared.faq1,a:shared.faqA1},{q:shared.faq2,a:shared.faqA2}];
       <section><h2 class="text-2xl font-bold mb-3">{labels.photography}</h2><p>{t.photo}</p></section>
       <section><h2 class="text-2xl font-bold mb-3">{labels.stay}</h2><p>{shared.lodging}</p></section>
       <section><h2 class="text-2xl font-bold mb-3">{lang==='th'?'รีวิวและประสบการณ์ผู้เยี่ยมชม':'游客评价与近期体验'}</h2><p>{lang==='th'?`อ่านรีวิวล่าสุดของ ${t.name} บน Google Maps เพื่อดูสภาพการเข้าชมและความสะดวกในช่วงปัจจุบัน คะแนนและจำนวนรีวิวเปลี่ยนแปลงได้`:`建议在 Google 地图查看${t.name} 的最新游客评价，重点关注近期开放情况、人流与设施体验。评价列表显示当前评分和评价数量。`}</p><a class="underline text-amber-800 font-semibold" href={mapUrl} target="_blank" rel="noopener noreferrer">{labels.map} ↗</a></section>
-      <section><h2 class="text-2xl font-bold mb-3">{labels.nav}</h2><p>{lang==='th'?'ที่อยู่หรือจุดเริ่มต้น: ':'具体地址或集合起点：'}{address}</p><p class="mt-3">{shared.transport}</p><a class="underline text-amber-800 font-semibold" href={mapUrl} target="_blank" rel="noopener noreferrer">{labels.map} ↗</a></section>
+      <section><h2 class="text-2xl font-bold mb-3">{labels.nav}</h2><p>{lang==='th'?'ที่อยู่หรือจุดเริ่มต้น: ':'具体地址或集合起点：'}{address}</p><p class="mt-3">{t.route}</p><a class="underline text-amber-800 font-semibold" href={mapUrl} target="_blank" rel="noopener noreferrer">{labels.map} ↗</a></section>
       <section><h2 class="text-2xl font-bold mb-4">{labels.faq}</h2>{faq.map(f=><details class="border rounded-lg p-4 mb-3"><summary class="font-semibold cursor-pointer">{f.q}</summary><p class="mt-3">{f.a}</p></details>)}</section>
       <section><h2 class="text-2xl font-bold mb-4">{labels.related}</h2><ul class="grid sm:grid-cols-2 gap-3">{relatedPlaces(item.slug).map(p=><li class="border rounded-lg p-4"><a class="text-amber-800 underline font-semibold" href={`/${lang}/explore/${p.slug}/`}>{(lang==='th'?thTranslations:zhTranslations)[p.slug].name}</a></li>)}</ul><a class="underline mt-4 inline-block" href={`/${lang}/explore/`}>{labels.all}</a></section>
       <section class="text-sm text-slate-600 border-t pt-5"><h2 class="font-bold text-base mb-2">{labels.source}</h2>{visitor && <p><a class="underline" href={visitor.source}>{lang === "th" ? "กรมการท่องเที่ยว" : "泰国旅游厅"}</a></p>}<a class="underline" href="https://www.chiangmai.go.th/english/index.php/welcome/tourism">{lang==='th'?'ข้อมูลท่องเที่ยวจังหวัดเชียงใหม่':'清迈府旅游资料'}</a> · <a class="underline" href="https://cmocity.com/">City Heritage Centre</a></section>
