@@ -1,5 +1,6 @@
 // Location-matched Wikimedia Commons photo titles; link to the source page for verification.
 export const photoSources: Record<string, string> = {
+  'wat-inthakhin-sadue-mueang': 'Chiang Mai - Wat Inthakin Sadue Muang - 0001.jpg',
   'chiang-mai-city-arts-cultural-centre': 'Chiang Mai City Art and Cultural Center.jpg',
   'lanna-folklife-museum': 'Lanna Folklife Museum.jpg',
   'wat-chedi-luang': 'Wat Chedi Luang Temple.jpg',

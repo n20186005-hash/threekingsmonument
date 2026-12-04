@@ -6,6 +6,7 @@ import { getI18n } from '../../../i18n/ui';
 import { expansion } from '../../../data/expansion';
 import { thTranslations, zhTranslations } from '../../../data/translated';
 import { photoSources, otherPhotoSources } from '../../../data/photoSources';
+import { visitorFacts } from '../../../data/visitorFacts';
 import { siteConfig } from '../../../config';
 import { placeAddresses, threeKingsMeetingPoint } from '../../../data/placeAddresses';
 export const prerender = true;
@@ -14,6 +15,7 @@ const lang = Astro.params.lang as 'th'|'zh';
 const {item} = Astro.props;
 const {messages} = await getI18n(Astro.url);
 const t = (lang === 'th' ? thTranslations : zhTranslations)[item.slug];
+const visitor = visitorFacts[item.slug];
 const address = item.kind === 'place' ? placeAddresses[item.slug] : threeKingsMeetingPoint;
 const mapUrl = item.kind === 'place' ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${item.name}, ${address}`)}` : siteConfig.mapsUrl;
 const imageFile = otherPhotoSources[item.slug]?.file ?? `${item.slug}.jpg`;
@@ -61,7 +63,7 @@ const faq = [{q:shared.faq1,a:shared.faqA1},{q:shared.faq2,a:shared.faqA2}];
       </section>
       <section class="grid md:grid-cols-2 gap-5"><div class="border rounded-xl p-6"><h2 class="text-xl font-bold mb-3">{lang==='th'?'คำแนะนำก่อนเที่ยว':'实用游览建议'}</h2><p>{t.tip}</p></div><div class="border rounded-xl p-6"><h2 class="text-xl font-bold mb-3">{lang==='th'?'จุดเด่นเฉพาะสถานที่':'景点特色与必看细节'}</h2><p>{t.focus}</p></div></section>
       <section class="bg-amber-50 rounded-2xl p-7"><h2 class="text-2xl font-bold mb-3">{labels.management}</h2><p>{management}</p><p class="mt-3">{t.focus}</p></section>
-      <section><h2 class="text-2xl font-bold mb-4">{labels.info}</h2><dl class="grid sm:grid-cols-2 gap-3"><div class="border rounded-lg p-4"><dt class="font-bold">{item.kind === 'place' ? (lang === 'th' ? 'ที่อยู่ตามแผนที่' : '具体地址（Google 地图）') : (lang === 'th' ? 'จุดนัดพบเริ่มต้น: อนุสาวรีย์สามกษัตริย์' : '建议集合起点：三王纪念碑')}</dt><dd>{address}</dd></div><div class="border rounded-lg p-4"><dt class="font-bold">{labels.type}</dt><dd>{item.kind==='place'?labels.place:labels.itinerary}</dd></div><div class="border rounded-lg p-4"><dt class="font-bold">{labels.hours}</dt><dd>{labels.check}</dd></div><div class="border rounded-lg p-4"><dt class="font-bold">{labels.tickets}</dt><dd>{shared.fee}</dd></div></dl></section>
+      <section><h2 class="text-2xl font-bold mb-4">{labels.info}</h2><dl class="grid sm:grid-cols-2 gap-3"><div class="border rounded-lg p-4"><dt class="font-bold">{item.kind === 'place' ? (lang === 'th' ? 'ที่อยู่ตามแผนที่' : '具体地址（Google 地图）') : (lang === 'th' ? 'จุดนัดพบเริ่มต้น: อนุสาวรีย์สามกษัตริย์' : '建议集合起点：三王纪念碑')}</dt><dd>{address}</dd></div><div class="border rounded-lg p-4"><dt class="font-bold">{labels.type}</dt><dd>{item.kind==='place'?labels.place:labels.itinerary}</dd></div><div class="border rounded-lg p-4"><dt class="font-bold">{labels.hours}</dt><dd>{visitor?.hours ?? labels.check}</dd></div><div class="border rounded-lg p-4"><dt class="font-bold">{labels.tickets}</dt><dd>{shared.fee}</dd></div></dl></section>
       <section><h2 class="text-2xl font-bold mb-3">{lang==='th'?'เวลาเปิด ค่าเข้าชม และการเตรียมตัว':'开放时间、门票与参观安排'}</h2><p>{item.kind==='place'?(lang==='th'?`เวลาเปิดและค่าบริการของ ${t.name} อาจแตกต่างจากสถานที่ใกล้เคียง โปรดตรวจสอบข้อมูลของสถานที่นี้โดยตรงก่อนเดินทาง`:`${t.name} 的开放时间、票价与入场规定由该场馆分别制定，不能沿用三王纪念碑或其他景点的资料。参观前请核对当日公告。`):(lang==='th'?'นี่เป็นเส้นทางเที่ยวด้วยตนเอง ไม่มีตั๋วรวมแต่ละจุด โปรดตรวจสอบค่าเข้าชมของแต่ละสถานที่':'这是自行安排的游览路线，不存在统一门票。沿途各景点的开放时间与收费需分别核实。')}</p><p class="mt-3">{t.tip}</p></section>
       <section><h2 class="text-2xl font-bold mb-3">{labels.history}</h2><h3 class="font-bold text-xl mb-2">{lang==='th'?'ภูมิหลังทางประวัติศาสตร์':'历史文化背景'}</h3><p>{t.intro}</p><h3 class="font-bold text-xl mt-5 mb-2">{lang==='th'?'สถาปัตยกรรมและรายละเอียดที่ควรสังเกต':'建筑特色与观察重点'}</h3><p>{t.focus}</p><h3 class="font-bold text-xl mt-5 mb-2">{lang==='th'?'ประสบการณ์ที่ไม่ควรพลาด':'值得停留的体验'}</h3><p>{t.route}</p></section>
       <section><h2 class="text-2xl font-bold mb-3">{lang==='th'?'ไฮไลต์ของการเยี่ยมชม':'本页重点看什么'}</h2><ul class="list-disc ml-6 space-y-2"><li>{t.intro}</li><li>{t.focus}</li><li>{t.photo}</li></ul></section>
@@ -69,11 +71,11 @@ const faq = [{q:shared.faq1,a:shared.faqA1},{q:shared.faq2,a:shared.faqA2}];
       <section><h2 class="text-2xl font-bold mb-3">{labels.tips}</h2><p>{t.tip}</p></section>
       <section><h2 class="text-2xl font-bold mb-3">{labels.photography}</h2><p>{t.photo}</p></section>
       <section><h2 class="text-2xl font-bold mb-3">{labels.stay}</h2><p>{shared.lodging}</p></section>
-      <section><h2 class="text-2xl font-bold mb-3">{lang==='th'?'รีวิวและประสบการณ์ผู้เยี่ยมชม':'游客评价与近期体验'}</h2><p>{lang==='th'?`อ่านรีวิวล่าสุดของ ${t.name} บน Google Maps เพื่อดูสภาพการเข้าชมและความสะดวกในช่วงปัจจุบัน คะแนนและจำนวนรีวิวเปลี่ยนแปลงได้`:`建议在 Google 地图查看${t.name} 的最新游客评价，重点关注近期开放情况、人流与设施体验。评分和评价数量会变化，本站不引用未经核实的评论。`}</p><a class="underline text-amber-800 font-semibold" href={mapUrl} target="_blank" rel="noopener noreferrer">{labels.map} ↗</a></section>
+      <section><h2 class="text-2xl font-bold mb-3">{lang==='th'?'รีวิวและประสบการณ์ผู้เยี่ยมชม':'游客评价与近期体验'}</h2><p>{lang==='th'?`อ่านรีวิวล่าสุดของ ${t.name} บน Google Maps เพื่อดูสภาพการเข้าชมและความสะดวกในช่วงปัจจุบัน คะแนนและจำนวนรีวิวเปลี่ยนแปลงได้`:`建议在 Google 地图查看${t.name} 的最新游客评价，重点关注近期开放情况、人流与设施体验。评价列表显示当前评分和评价数量。`}</p><a class="underline text-amber-800 font-semibold" href={mapUrl} target="_blank" rel="noopener noreferrer">{labels.map} ↗</a></section>
       <section><h2 class="text-2xl font-bold mb-3">{labels.nav}</h2><p>{lang==='th'?'ที่อยู่หรือจุดเริ่มต้น: ':'具体地址或集合起点：'}{address}</p><p class="mt-3">{shared.transport}</p><a class="underline text-amber-800 font-semibold" href={mapUrl} target="_blank" rel="noopener noreferrer">{labels.map} ↗</a></section>
       <section><h2 class="text-2xl font-bold mb-4">{labels.faq}</h2>{faq.map(f=><details class="border rounded-lg p-4 mb-3"><summary class="font-semibold cursor-pointer">{f.q}</summary><p class="mt-3">{f.a}</p></details>)}</section>
       <section><h2 class="text-2xl font-bold mb-4">{labels.related}</h2><ul class="grid sm:grid-cols-2 gap-3">{expansion.filter(x=>x.kind==='place'&&x.slug!==item.slug).slice(0,4).map(p=><li class="border rounded-lg p-4"><a class="text-amber-800 underline font-semibold" href={`/${lang}/explore/${p.slug}/`}>{(lang==='th'?thTranslations:zhTranslations)[p.slug].name}</a></li>)}</ul><a class="underline mt-4 inline-block" href={`/${lang}/explore/`}>{labels.all}</a></section>
-      <section class="text-sm text-slate-600 border-t pt-5"><h2 class="font-bold text-base mb-2">{labels.source}</h2><a class="underline" href="https://www.chiangmai.go.th/english/index.php/welcome/tourism">{lang==='th'?'ข้อมูลท่องเที่ยวจังหวัดเชียงใหม่':'清迈府旅游资料'}</a> · <a class="underline" href="https://cmocity.com/">City Heritage Centre</a></section>
+      <section class="text-sm text-slate-600 border-t pt-5"><h2 class="font-bold text-base mb-2">{labels.source}</h2>{visitor && <p><a class="underline" href={visitor.source}>{lang === "th" ? "กรมการท่องเที่ยว" : "泰国旅游厅"}</a></p>}<a class="underline" href="https://www.chiangmai.go.th/english/index.php/welcome/tourism">{lang==='th'?'ข้อมูลท่องเที่ยวจังหวัดเชียงใหม่':'清迈府旅游资料'}</a> · <a class="underline" href="https://cmocity.com/">City Heritage Centre</a></section>
     </article>
   </main><Footer lang={lang} messages={messages}/>
 </BaseLayout>
