@@ -3,6 +3,8 @@ import ChansomPhoto from '../../../components/ChansomPhoto.astro';
 import AttractionRoute from '../../../components/AttractionRoute.astro';
 import AttractionAbout from '../../../components/AttractionAbout.astro';
 import { expandedContext, expandedViewpoints } from '../../../data/expandedContext';
+import AttractionFacts from '../../../components/AttractionFacts.astro';
+import { attractionVisit, attractionFaqs } from '../../../data/attractionVisit';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Header from '../../../components/Header.astro';
 import Footer from '../../../components/Footer.astro';
@@ -13,7 +15,7 @@ import { photoSources, otherPhotoSources } from '../../../data/photoSources';
 import { visitorFacts } from '../../../data/visitorFacts';
 import { relatedPlaces } from '../../../data/relatedPlaces';
 import { siteConfig } from '../../../config';
-import { placeAddresses, threeKingsMeetingPoint } from '../../../data/placeAddresses';
+import { placeAddresses, threeKingsMeetingPoint, localizeAddress } from '../../../data/placeAddresses';
 export const prerender = true;
 export function getStaticPaths() { return ['th','zh'].flatMap(lang=>expansion.map(item=>({params:{lang,slug:item.slug},props:{item}}))); }
 const lang = Astro.params.lang as 'th'|'zh';
@@ -25,6 +27,9 @@ const context = expandedContext[item.slug]?.[lang];
 const viewpoint = expandedViewpoints[item.slug]?.[lang] ?? t.photo;
 const address = item.kind === 'place' ? placeAddresses[item.slug] : threeKingsMeetingPoint;
 const mapUrl = item.kind === 'place' ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.query ?? `${item.name}, ${address}`)}` : siteConfig.mapsUrl;
+const practical = item.kind === "place" ? attractionVisit(item.slug, lang) : undefined;
+const displayAddress = localizeAddress(address, lang);
+const displayRoute = localizeAddress(t.route, lang);
 const imageFile = otherPhotoSources[item.slug]?.file ?? `${item.slug}.jpg`;
 const image = item.kind === 'place' ? `/explore/${imageFile}` : '/gallery/three-kings-monument-1.jpg';
 const imageSource = photoSources[item.slug] ? `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(photoSources[item.slug].replaceAll(' ', '_'))}` : otherPhotoSources[item.slug]?.source;
@@ -36,7 +41,7 @@ const labels = lang === 'th' ? {
 const management = item.kind === 'guide'
   ? (lang === 'th' ? 'บทความนี้เป็นแผนเที่ยวด้วยตนเอง ไม่ใช่สถานที่ที่มีผู้ดูแลแยกต่างหาก พิพิธภัณฑ์ วัด และตลาดแต่ละแห่งมีผู้รับผิดชอบต่างกัน ควรตรวจสอบประกาศของสถานที่นั้นโดยตรง' : '本页是以三王纪念碑为起点的自助游览攻略，并非单独由某机构管理的景点。沿途博物馆、寺庙和市场各有管理方，请以各处公告为准。')
   : ['chiang-mai-city-arts-cultural-centre','lanna-folklife-museum','chiang-mai-historical-centre'].includes(item.slug)
-    ? (lang === 'th' ? 'สถานที่นี้อยู่ในเครือศูนย์มรดกเมืองเชียงใหม่ของเทศบาลนครเชียงใหม่ ซึ่งดูแลนิทรรศการและข้อมูลผู้เข้าชม โปรดติดตามประกาศอย่างเป็นทางการของศูนย์' : '该馆属于清迈市政府 City Heritage Centre 博物馆网络，展览及访客资讯由市政文化机构管理。请查看官方开放公告。')
+    ? (lang === 'th' ? 'สถานที่นี้อยู่ในเครือศูนย์มรดกเมืองเชียงใหม่ของเทศบาลนครเชียงใหม่ ซึ่งดูแลนิทรรศการและข้อมูลผู้เข้าชม โปรดติดตามประกาศอย่างเป็นทางการของศูนย์' : '该馆属于清迈市政府城市遗产中心的博物馆网络，展览及访客资讯由市政文化机构管理。请查看官方开放公告。')
     : item.slug.startsWith('wat-')
       ? (lang === 'th' ? 'วัดแห่งนี้ยังเป็นศาสนสถานที่ประกอบพิธีจริง การเข้าชมและกิจกรรมทางศาสนาอยู่ภายใต้การดูแลของคณะสงฆ์และเจ้าหน้าที่วัด โปรดปฏิบัติตามประกาศ' : '这里是仍在使用的佛教寺院，宗教仪式和访客动线由寺院僧团及现场人员安排，请遵守公告。')
       : (lang === 'th' ? 'พื้นที่สาธารณะหรือตลาดแห่งนี้มีผู้จัดการพื้นที่ ผู้ค้า หรือหน่วยงานท้องถิ่นรับผิดชอบต่างกัน โปรดดูประกาศที่สถานที่จริง' : '该公共空间或市场涉及不同商户、场地经营方及地方公共管理机构，具体活动与管理安排请以现场公告为准。');
@@ -53,13 +58,14 @@ const shared = lang === 'th' ? {
   fee:'门票与优惠条件请以各场馆公告为准',
   faq1:'如何核实开放时间？',faqA1:'出发当天查看景点官网或现场公告，活动、维修及宗教仪式可能改变开放安排。',faq2:'可以和三王纪念碑安排在一起吗？',faqA2:'可以，按推荐路线串联，并根据天气、时间和步行能力调整。',
 };
-const faq = [
+const faq = practical ? attractionFaqs(lang, practical, { route: displayRoute, focus: t.focus, viewpoint }) : [
   {q:shared.faq1,a:shared.faqA1},
   {q:shared.faq2,a:shared.faqA2},
-  {q:lang === 'th' ? 'เดินทางไปอย่างไร?' : '怎样前往？',a:t.route},
+  {q:lang === 'th' ? 'เดินทางไปอย่างไร?' : '怎样前往？',a:displayRoute},
   {q:lang === 'th' ? 'ควรเริ่มชมอะไร?' : '先看什么？',a:t.focus},
   {q:lang === 'th' ? 'ถ่ายรูปจากตรงไหนดี?' : '在哪儿拍照？',a:viewpoint},
 ];
+
 ---
 <BaseLayout lang={lang} title={`${t.name} | ${lang==='th'?'คู่มือเชียงใหม่':'清迈旅游指南'}`} description={t.intro} faqs={faq} alternateLocales={['th','zh','en']}>
   <Header lang={lang} messages={messages}/>
@@ -67,7 +73,7 @@ const faq = [
     <section class="bg-amber-950 text-white pt-28 pb-16 px-5"><div class="max-w-5xl mx-auto">
       <nav class="text-sm text-amber-200 mb-7"><a class="underline" href={`/${lang}/`}>{siteConfig.name[lang]}</a> / <a class="underline" href={`/${lang}/explore/`}>{labels.all}</a></nav>
       <span class="text-amber-300">{labels.category}</span><h1 class="text-4xl md:text-5xl font-bold mt-3 mb-6">{t.name}</h1>
-      <p class="text-xl leading-8 max-w-3xl">{t.intro}</p><div class="flex flex-wrap gap-3 mt-5 text-sm text-amber-100"><span class="border border-amber-300/50 rounded-full px-3 py-1">{lang==='th'?'รีวิว: ดูข้อมูลล่าสุดบน Google Maps':'游客评分：以 Google 地图最新资料为准'}</span><span class="border border-amber-300/50 rounded-full px-3 py-1">{lang==='th'?'เวลาเปิด: ตรวจสอบประกาศ':'开放时间：请核对场馆公告'}</span></div>
+      <p class="text-xl leading-8 max-w-3xl">{t.intro}</p><div class="flex flex-wrap gap-3 mt-5 text-sm text-amber-100"><a href={mapUrl} target="_blank" rel="noopener noreferrer" class="border border-amber-300/50 rounded-full px-3 py-1">{lang === "th" ? "★ คะแนนและรีวิวล่าสุด" : "★ 查看当前评分与评价"}</a><span class="border border-amber-300/50 rounded-full px-3 py-1">{practical?.shortHours ?? (lang==='th'?'ดูเวลาเปิด':'查看开放安排')}</span></div>
       <a class="inline-block bg-amber-400 text-amber-950 rounded-lg px-5 py-3 font-semibold mt-7" href={mapUrl} target="_blank" rel="noopener noreferrer">{lang === "th" ? `เปิดแผนที่${t.name}` : `查看${t.name}地图`} ↗</a>
     </div></section>
     <article class="max-w-5xl mx-auto px-5 py-12 space-y-10 leading-8">
@@ -78,19 +84,21 @@ const faq = [
       </section>
       <section class="grid md:grid-cols-2 gap-5"><div class="border rounded-xl p-6"><h2 class="text-xl font-bold mb-3">{lang==='th'?'คำแนะนำก่อนเที่ยว':'实用游览建议'}</h2><p>{t.tip}</p></div><div class="border rounded-xl p-6"><h2 class="text-xl font-bold mb-3">{lang==='th'?'จุดเด่นเฉพาะสถานที่':'景点特色与必看细节'}</h2><p>{t.focus}</p></div></section>
       {!context && <section class="bg-amber-50 rounded-2xl p-7"><h2 class="text-2xl font-bold mb-3">{labels.management}</h2><p>{management}</p><p class="mt-3">{t.focus}</p></section>}
-      <section><h2 class="text-2xl font-bold mb-4">{labels.info}</h2><dl class="grid sm:grid-cols-2 gap-3"><div class="border rounded-lg p-4"><dt class="font-bold">{item.kind === 'place' ? (lang === 'th' ? 'ที่อยู่ตามแผนที่' : '具体地址（Google 地图）') : (lang === 'th' ? 'จุดนัดพบเริ่มต้น: อนุสาวรีย์สามกษัตริย์' : '建议集合起点：三王纪念碑')}</dt><dd>{address}</dd></div><div class="border rounded-lg p-4"><dt class="font-bold">{labels.type}</dt><dd>{item.kind==='place'?labels.place:labels.itinerary}</dd></div><div class="border rounded-lg p-4"><dt class="font-bold">{labels.hours}</dt><dd>{visitor?.hours ?? labels.check}</dd></div><div class="border rounded-lg p-4"><dt class="font-bold">{labels.tickets}</dt><dd>{shared.fee}</dd></div></dl></section>
+      {practical ? <AttractionFacts lang={lang} name={t.name} slug={item.slug} address={displayAddress} route={displayRoute} /> : <>
+      <section><h2 class="text-2xl font-bold mb-4">{labels.info}</h2><dl class="grid sm:grid-cols-2 gap-3"><div class="border rounded-lg p-4"><dt class="font-bold">{item.kind === 'place' ? (lang === 'th' ? 'ที่อยู่ตามแผนที่' : '具体地址（Google 地图）') : (lang === 'th' ? 'จุดนัดพบเริ่มต้น: อนุสาวรีย์สามกษัตริย์' : '建议集合起点：三王纪念碑')}</dt><dd>{displayAddress}</dd></div><div class="border rounded-lg p-4"><dt class="font-bold">{labels.type}</dt><dd>{item.kind==='place'?labels.place:labels.itinerary}</dd></div><div class="border rounded-lg p-4"><dt class="font-bold">{labels.hours}</dt><dd>{visitor?.hours ?? labels.check}</dd></div><div class="border rounded-lg p-4"><dt class="font-bold">{labels.tickets}</dt><dd>{shared.fee}</dd></div></dl></section>
       <section><h2 class="text-2xl font-bold mb-3">{lang==='th'?'เวลาเปิด ค่าเข้าชม และการเตรียมตัว':'开放时间、门票与参观安排'}</h2><p>{item.kind==='place'?(lang==='th'?`เวลาเปิดและค่าบริการของ ${t.name} อาจแตกต่างจากสถานที่ใกล้เคียง โปรดตรวจสอบข้อมูลของสถานที่นี้โดยตรงก่อนเดินทาง`:`${t.name} 的开放时间、票价与入场规定由该场馆分别制定，不能沿用三王纪念碑或其他景点的资料。参观前请核对当日公告。`):(lang==='th'?'นี่เป็นเส้นทางเที่ยวด้วยตนเอง ไม่มีตั๋วรวมแต่ละจุด โปรดตรวจสอบค่าเข้าชมของแต่ละสถานที่':'这是自行安排的游览路线，不存在统一门票。沿途各景点的开放时间与收费需分别核实。')}</p><p class="mt-3">{t.tip}</p></section>
-      <section><h2 class="text-2xl font-bold mb-3">{labels.history}</h2><h3 class="font-bold text-xl mb-2">{lang==='th'?'ภูมิหลังทางประวัติศาสตร์':'历史文化背景'}</h3><p>{context ?? t.intro}</p><h3 class="font-bold text-xl mt-5 mb-2">{lang==='th'?'สถาปัตยกรรมและรายละเอียดที่ควรสังเกต':'建筑特色与观察重点'}</h3><p>{t.focus}</p><h3 class="font-bold text-xl mt-5 mb-2">{lang==='th'?'ประสบการณ์ที่ไม่ควรพลาด':'值得停留的体验'}</h3><p>{t.route}</p></section>
+      </>}
+      <section><h2 class="text-2xl font-bold mb-3">{labels.history}</h2><h3 class="font-bold text-xl mb-2">{lang==='th'?'ภูมิหลังทางประวัติศาสตร์':'历史文化背景'}</h3><p>{context ?? t.intro}</p><h3 class="font-bold text-xl mt-5 mb-2">{lang==='th'?'สถาปัตยกรรมและรายละเอียดที่ควรสังเกต':'建筑特色与观察重点'}</h3><p>{t.focus}</p><h3 class="font-bold text-xl mt-5 mb-2">{lang==='th'?'ประสบการณ์ที่ไม่ควรพลาด':'值得停留的体验'}</h3><p>{displayRoute}</p></section>
       <section><h2 class="text-2xl font-bold mb-3">{lang==='th'?'ไฮไลต์ของการเยี่ยมชม':'本页重点看什么'}</h2><ul class="list-disc ml-6 space-y-2"><li>{t.focus}</li><li>{viewpoint}</li></ul></section>
-      {context ? <AttractionRoute lang={lang} name={t.name} slug={item.slug} focus={t.focus} /> : <section><h2 class="text-2xl font-bold mb-3">{labels.route}</h2><ol class="list-decimal ml-6 space-y-3"><li>{lang==='th'?'เริ่มที่อนุสาวรีย์สามกษัตริย์และดูทิศทางเมืองเก่า':'从三王纪念碑出发，先熟悉古城方向。'}</li><li>{t.route}</li><li>{lang==='th'?'เผื่อเวลาพักและปรับตามสภาพอากาศ':'预留休息时间，并根据天气调整。'}</li></ol></section>}
-      <section><h2 class="text-2xl font-bold mb-3">{labels.tips}</h2><p>{t.tip}</p></section>
+      {context ? <AttractionRoute lang={lang} name={t.name} slug={item.slug} focus={t.focus} /> : <section><h2 class="text-2xl font-bold mb-3">{labels.route}</h2><ol class="list-decimal ml-6 space-y-3"><li>{lang==='th'?'เริ่มที่อนุสาวรีย์สามกษัตริย์และดูทิศทางเมืองเก่า':'从三王纪念碑出发，先熟悉古城方向。'}</li><li>{displayRoute}</li><li>{lang==='th'?'เผื่อเวลาพักและปรับตามสภาพอากาศ':'预留休息时间，并根据天气调整。'}</li></ol></section>}
+      <section><h2 class="text-2xl font-bold mb-3">{labels.tips}</h2><p>{t.tip}</p>{practical && <p class="mt-3">{practical.tip}</p>}</section>
       <section><h2 class="text-2xl font-bold mb-3">{labels.photography}</h2><p>{viewpoint}</p></section>
-      <section><h2 class="text-2xl font-bold mb-3">{labels.stay}</h2><p>{shared.lodging}</p></section>
+      <section><h2 class="text-2xl font-bold mb-3">{labels.stay}</h2><p>{practical?.stay ?? shared.lodging}</p></section>
       <section><h2 class="text-2xl font-bold mb-3">{lang==='th'?'รีวิวและประสบการณ์ผู้เยี่ยมชม':'游客评价与近期体验'}</h2><p>{lang==='th'?`อ่านรีวิวล่าสุดของ ${t.name} บน Google Maps เพื่อดูสภาพการเข้าชมและความสะดวกในช่วงปัจจุบัน คะแนนและจำนวนรีวิวเปลี่ยนแปลงได้`:`建议在 Google 地图查看${t.name} 的最新游客评价，重点关注近期开放情况、人流与设施体验。评价列表显示当前评分和评价数量。`}</p><a class="underline text-amber-800 font-semibold" href={mapUrl} target="_blank" rel="noopener noreferrer">{lang === "th" ? `เปิดแผนที่${t.name}` : `查看${t.name}地图`} ↗</a></section>
-      <section><h2 class="text-2xl font-bold mb-3">{labels.nav}</h2><p>{lang==='th'?'ที่อยู่หรือจุดเริ่มต้น: ':'具体地址或集合起点：'}{address}</p><p class="mt-3">{t.route}</p><a class="underline text-amber-800 font-semibold" href={mapUrl} target="_blank" rel="noopener noreferrer">{lang === "th" ? `เปิดแผนที่${t.name}` : `查看${t.name}地图`} ↗</a></section>
+      <section><h2 class="text-2xl font-bold mb-3">{labels.nav}</h2><p>{lang==='th'?'ที่อยู่หรือจุดเริ่มต้น: ':'具体地址或集合起点：'}{displayAddress}</p><p class="mt-3">{displayRoute}</p><a class="underline text-amber-800 font-semibold" href={mapUrl} target="_blank" rel="noopener noreferrer">{lang === "th" ? `เปิดแผนที่${t.name}` : `查看${t.name}地图`} ↗</a></section>
       <section><h2 class="text-2xl font-bold mb-4">{labels.faq}</h2>{faq.map(f=><details class="border rounded-lg p-4 mb-3"><summary class="font-semibold cursor-pointer">{f.q}</summary><p class="mt-3">{f.a}</p></details>)}</section>
       <section><h2 class="text-2xl font-bold mb-4">{labels.related}</h2><ul class="grid sm:grid-cols-2 gap-3">{relatedPlaces(item.slug).map(p=><li class="border rounded-lg p-4"><a class="text-amber-800 underline font-semibold" href={`/${lang}/explore/${p.slug}/`}>{(lang==='th'?thTranslations:zhTranslations)[p.slug].name}</a></li>)}</ul><a class="underline mt-4 inline-block" href={`/${lang}/explore/`}>{labels.all}</a></section>
-      <section class="text-sm text-slate-600 border-t pt-5"><h2 class="font-bold text-base mb-2">{labels.source}</h2>{visitor && <p><a class="underline" href={visitor.source}>{lang === "th" ? "กรมการท่องเที่ยว" : "泰国旅游厅"}</a></p>}<a class="underline" href="https://www.chiangmai.go.th/english/index.php/welcome/tourism">{lang==='th'?'ข้อมูลท่องเที่ยวจังหวัดเชียงใหม่':'清迈府旅游资料'}</a> · <a class="underline" href="https://cmocity.com/">City Heritage Centre</a> · <a class="underline" href="https://whc.unesco.org/en/tentativelists/6003/">{lang === "th" ? "เอกสารมรดกเมืองเชียงใหม่" : "清迈遗产资料"}</a></section>
+      <section class="text-sm text-slate-600 border-t pt-5"><h2 class="font-bold text-base mb-2">{labels.source}</h2>{visitor && <p><a class="underline" href={visitor.source}>{lang === "th" ? "กรมการท่องเที่ยว" : "泰国旅游厅"}</a></p>}<a class="underline" href="https://www.chiangmai.go.th/english/index.php/welcome/tourism">{lang==='th'?'ข้อมูลท่องเที่ยวจังหวัดเชียงใหม่':'清迈府旅游资料'}</a> · <a class="underline" href="https://cmocity.com/">{lang === "th" ? "ศูนย์มรดกเมืองเชียงใหม่" : "清迈城市遗产中心"}</a> · <a class="underline" href="https://whc.unesco.org/en/tentativelists/6003/">{lang === "th" ? "เอกสารมรดกเมืองเชียงใหม่" : "清迈遗产资料"}</a></section>
     </article>
   </main><Footer lang={lang} messages={messages}/>
 </BaseLayout>

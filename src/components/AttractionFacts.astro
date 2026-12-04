@@ -1,0 +1,41 @@
+---
+import type { Lang } from '../i18n/ui';
+import { attractionVisit } from '../data/attractionVisit';
+
+const { lang, name, slug, address, route } = Astro.props as {
+  lang: Lang; name: string; slug: string; address: string; route: string;
+};
+const visit = attractionVisit(slug, lang);
+const labels = {
+  en: { basic: 'Basic information', name: 'Attraction', type: 'Type', address: 'Address or approach', duration: 'Suggested time', hours: 'Opening hours', admission: 'Tickets and admission', transport: 'Getting there', source: 'Hours and admission source' },
+  th: { basic: 'ข้อมูลเบื้องต้น', name: 'ชื่อสถานที่', type: 'ประเภท', address: 'ที่อยู่หรือจุดเข้า', duration: 'เวลาเที่ยวที่แนะนำ', hours: 'เวลาเปิด', admission: 'บัตรและค่าเข้าชม', transport: 'การเดินทาง', source: 'แหล่งข้อมูลเวลาเปิดและค่าเข้าชม' },
+  zh: { basic: '景点基本信息', name: '景点名称', type: '景点类型', address: '地址或入口', duration: '建议游览时长', hours: '开放时间', admission: '门票与费用', transport: '交通方式', source: '开放与票价来源' },
+}[lang];
+const rows = [[labels.name, name], [labels.type, visit.type], [labels.address, address], [labels.duration, visit.duration]];
+---
+<section aria-labelledby="visitor-facts">
+  <h2 id="visitor-facts" class="text-2xl font-bold mb-4">{labels.basic}</h2>
+  <table class="w-full border-collapse text-left">
+    <tbody>
+      {rows.map(([label, value]) => (
+        <tr class="border-b border-amber-100">
+          <th scope="row" class="align-top p-3 bg-amber-50">{label}</th>
+          <td class="p-3">{value}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</section>
+<section aria-labelledby="opening-hours">
+  <h2 id="opening-hours" class="text-2xl font-bold mb-3">{labels.hours}</h2>
+  <p>{visit.hours}</p>
+</section>
+<section aria-labelledby="admission">
+  <h2 id="admission" class="text-2xl font-bold mb-3">{labels.admission}</h2>
+  <p>{visit.admission}</p>
+  {visit.source && <a class="underline text-amber-800" href={visit.source}>{labels.source}</a>}
+</section>
+<section aria-labelledby="transport">
+  <h2 id="transport" class="text-2xl font-bold mb-3">{labels.transport}</h2>
+  <p>{route}</p>
+</section>

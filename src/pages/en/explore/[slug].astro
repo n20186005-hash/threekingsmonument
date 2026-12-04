@@ -3,13 +3,15 @@ import ChansomPhoto from '../../../components/ChansomPhoto.astro';
 import AttractionRoute from '../../../components/AttractionRoute.astro';
 import AttractionAbout from '../../../components/AttractionAbout.astro';
 import { expandedContext, expandedViewpoints } from '../../../data/expandedContext';
+import AttractionFacts from '../../../components/AttractionFacts.astro';
+import { attractionVisit, attractionFaqs } from '../../../data/attractionVisit';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Header from '../../../components/Header.astro';
 import Footer from '../../../components/Footer.astro';
 import { getI18n } from '../../../i18n/ui';
 import { expansion, type Expansion } from '../../../data/expansion';
 import { placeDetails } from '../../../data/placeDetails';
-import { placeAddresses, threeKingsMeetingPoint } from '../../../data/placeAddresses';
+import { placeAddresses, threeKingsMeetingPoint, localizeAddress } from '../../../data/placeAddresses';
 import { photoSources, otherPhotoSources } from '../../../data/photoSources';
 import { visitorFacts } from '../../../data/visitorFacts';
 import { relatedPlaces } from '../../../data/relatedPlaces';
@@ -29,16 +31,18 @@ const photoSource = photoSources[item.slug] ? `https://commons.wikimedia.org/wik
 const maps = item.kind === 'place'
   ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.query ?? `${item.name}, ${address}`)}`
   : siteConfig.mapsUrl;
+const practical = item.kind === "place" ? attractionVisit(item.slug, "en") : undefined;
+const displayAddress = localizeAddress(address, "en");
+const displayRoute = localizeAddress(item.route, "en");
 const nearby = relatedPlaces(item.slug);
-const faq = [
+const faq = practical ? attractionFaqs("en", practical, { route: displayRoute, focus: item.focus, viewpoint }) : [
   { q: `How do I find ${item.name}?`, a: item.kind === 'place' ? `Use the destination-specific Google Maps link below and check the listing before travel.` : `Begin at Three Kings Monument on Phra Pokklao Road and follow the route suggested in this guide.` },
   { q: 'Where can I find today’s opening details?', a: 'Check the venue’s current visitor notice for hours, access and any applicable admission fee.' },
   { q: 'Can this be combined with the Three Kings Monument?', a: 'Yes. Use the suggested route below and adapt it to weather, mobility and the time available.' },
-];
-faq.push(
   { q: 'What should I look for first?', a: item.focus },
   { q: 'Where should I take photos?', a: viewpoint },
-);
+];
+
 const schema = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
   { '@type': 'ListItem', position: 1, name: 'Three Kings Monument', item: `${siteConfig.domain}/en/` },
   { '@type': 'ListItem', position: 2, name: 'Explore', item: `${siteConfig.domain}/en/explore/` },
@@ -55,7 +59,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', it
         <span class="uppercase tracking-widest text-amber-300 text-sm">{item.kind === 'place' ? 'Nearby attraction' : 'Visitor guide'}</span>
         <h1 class="text-4xl md:text-5xl font-bold mt-3 mb-6">{item.name}</h1>
         <p class="text-xl leading-8 max-w-3xl">{item.summary}</p>
-        <div class="flex flex-wrap gap-3 mt-5 text-sm text-amber-100"><span class="border border-amber-300/50 rounded-full px-3 py-1">★ Reviews: check Google Maps listing</span><span class="border border-amber-300/50 rounded-full px-3 py-1">{visitor?.hours ?? "See venue hours"}</span><span class="border border-amber-300/50 rounded-full px-3 py-1">{item.kind === 'place' ? 'Chiang Mai attraction' : 'Self-guided Chiang Mai route'}</span></div>
+        <div class="flex flex-wrap gap-3 mt-5 text-sm text-amber-100"><a href={maps} target="_blank" rel="noopener noreferrer" class="border border-amber-300/50 rounded-full px-3 py-1">★ Current rating and reviews</a><span class="border border-amber-300/50 rounded-full px-3 py-1">{practical?.shortHours ?? visitor?.hours ?? "See opening arrangements"}</span><span class="border border-amber-300/50 rounded-full px-3 py-1">{item.kind === 'place' ? 'Chiang Mai attraction' : 'Self-guided Chiang Mai route'}</span></div>
         <div class="flex flex-wrap gap-3 mt-7"><a href={maps} target="_blank" rel="noopener noreferrer" class="bg-amber-400 text-amber-950 rounded-lg px-5 py-3 font-semibold">Open {item.name} on Google Maps ↗</a><a href="/en/explore/" class="border border-amber-200 rounded-lg px-5 py-3">Browse all guides</a></div>
       </div>
     </div>
@@ -67,14 +71,16 @@ const schema = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', it
       </section>
       <section class="grid md:grid-cols-2 gap-5"><div class="rounded-xl border p-6"><h2 class="text-xl font-bold mb-3">Visit tips</h2><p>{item.visit}</p></div><div class="rounded-xl border p-6"><h2 class="text-xl font-bold mb-3">Distinctive highlights</h2><p>{details?.architecture ?? item.focus}</p></div></section>
       {!context && <section class="bg-amber-50 rounded-2xl p-7"><h2 class="text-2xl font-bold mb-3">About {item.name}: management and heritage</h2><p>{details?.management ?? 'This is a self-guided editorial itinerary around the Three Kings Monument, rather than a separately managed attraction. Individual museums, temples and markets along the route are managed by their own organizations; check each venue’s notices.'}</p><p class="mt-3">{details?.history ?? `The route begins with the civic monument to Mangrai, Ramkhamhaeng and Ngam Muang. It connects the city’s founding memory with its later public spaces, museums and living religious traditions. ${item.focus}`}</p></section>}
+      {practical ? <AttractionFacts lang={"en"} name={item.name} slug={item.slug} address={displayAddress} route={displayRoute} /> : <>
       <section><h2 class="text-2xl font-bold mb-3">Basic visitor information</h2><dl class="grid sm:grid-cols-2 gap-3"><div class="border rounded-lg p-4"><dt class="font-semibold">{item.kind === 'place' ? 'Street address / location' : 'Suggested meeting point (Three Kings Monument)'}</dt><dd>{address}</dd></div><div class="border rounded-lg p-4"><dt class="font-semibold">Visit type</dt><dd>{item.kind === 'place' ? 'Cultural sight or local attraction' : 'Self-guided travel planning'}</dd></div><div class="border rounded-lg p-4"><dt class="font-semibold">Opening hours</dt><dd>{visitor?.hours ?? (item.slug === 'chiang-mai-historical-centre' ? 'Partial-renovation closure announced by municipal centre; verify reopening' : item.kind === 'place' ? 'Confirm directly with venue or on-site notice' : 'Follow access hours of each stop')}</dd></div><div class="border rounded-lg p-4"><dt class="font-semibold">Tickets</dt><dd>{item.kind === 'place' ? 'Check current entry policy for this specific site' : 'Any individual attraction fees are separate'}</dd></div></dl></section>
       <section><h2 class="text-2xl font-bold mb-3">Opening hours and admission planning</h2><p>{item.kind === 'place' ? `Opening times and ticket arrangements belong to ${item.name} and may differ from nearby venues. Check the attraction’s current notice or Google Maps listing before travelling; temple worship areas, museum galleries and market stalls do not necessarily follow the same schedule.` : 'This is a suggested route rather than a ticketed attraction. Check the opening times and entry requirements of each stop individually before setting out.'}</p><p class="mt-3">For museum and temple visits, allow time for security or dress requirements; for markets and street events, check the day and time of operation. Do not assume that the outdoor square and the indoor facilities have matching hours.</p></section>
+      </>}
       <section><h2 class="text-2xl font-bold mb-3">History, architecture and observation points</h2><h3 class="font-bold text-xl mb-2">Historical background</h3><p>{context ?? details?.history ?? item.focus}</p><h3 class="font-bold text-xl mt-5 mb-2">Architecture and distinctive features</h3><p>{details?.architecture ?? `This itinerary links the broad civic square, the Old City street grid and nearby architecture. ${item.focus}`}</p><h3 class="font-bold text-xl mt-5 mb-2">What to observe on site</h3><p>{item.focus}</p></section>
       <section><h2 class="text-2xl font-bold mb-3">What makes this stop worth visiting</h2><ul class="list-disc ml-6 space-y-2"><li>{item.focus}</li><li>{item.visit}</li></ul></section>
       {context ? <AttractionRoute lang={"en"} name={item.name} slug={item.slug} focus={item.focus} /> : <section><h2 class="text-2xl font-bold mb-3">Suggested walking route</h2><ol class="list-decimal ml-6 space-y-3"><li>Start at the Three Kings Monument and orient yourself within the Old City.</li><li>{item.route}</li><li>Finish with a rest or food stop, allowing extra time for weather and local access conditions.</li></ol></section>}
-      <section><h2 class="text-2xl font-bold mb-3">Before you visit</h2><p>{item.visit}</p><p class="mt-3">In hot weather carry drinking water and sun protection. During the rainy season allow flexibility. Use marked crossings and respect temple customs, museum signs and local ceremonies.</p></section>
+      <section><h2 class="text-2xl font-bold mb-3">Before you visit</h2><p>{item.visit}</p>{practical && <p class="mt-3">{practical.tip}</p>}<p class="mt-3">In hot weather carry drinking water and sun protection. During the rainy season allow flexibility. Use marked crossings and respect temple customs, museum signs and local ceremonies.</p></section>
       <section><h2 class="text-2xl font-bold mb-3">Photography viewpoints</h2><p>{viewpoint}</p></section>
-      <section><h2 class="text-2xl font-bold mb-3">Food and accommodation</h2><p>Central Chiang Mai has cafes, food stalls and accommodation in and around the Old City. Compare locations against your chosen route and transport needs; availability and prices depend on the date. For a short visit, staying near the moat or a convenient Old City entrance can reduce extra transfers.</p></section>
+      <section><h2 class="text-2xl font-bold mb-3">Food and accommodation</h2><p>{practical?.stay ?? "Stay inside the moat for shorter walking transfers between the stops on this route."}</p></section>
       <section><h2 class="text-2xl font-bold mb-3">Visitor feedback and review checks</h2><p>Read recent visitor comments for {item.name} directly on Google Maps to compare current access, crowding and facilities. The listing shows the current rating and review count.</p><a class="underline text-amber-800 font-semibold mt-2 inline-block" href={maps} target="_blank" rel="noopener noreferrer">View current visitor reviews ↗</a></section>
       <section><h2 class="text-2xl font-bold mb-3">Getting there and navigation</h2><p class="font-semibold">Location / meeting point: {address}</p><p class="mt-3">{details?.transport ?? (item.kind === 'place' ? `Search for “${item.name}, Chiang Mai, Thailand” and check the exact listing before travel.` : 'Navigate first to the Three Kings Monument, then follow the suggested sequence on foot or with local transport.')}</p><p class="mt-3">For driving, check local parking options and traffic restrictions. For public transport, choose a safe drop-off and complete the final Old City section on foot.</p><a class="inline-block mt-3 text-amber-800 underline font-bold" href={maps} rel="noopener noreferrer" target="_blank">Open {item.name} on Google Maps ↗</a></section>
       <section><h2 class="text-2xl font-bold mb-4">Frequently asked questions</h2>{faq.map(f => <details class="border rounded-lg p-4 mb-3"><summary class="font-semibold cursor-pointer">{f.q}</summary><p class="mt-3">{f.a}</p></details>)}</section>

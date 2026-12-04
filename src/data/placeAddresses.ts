@@ -49,3 +49,42 @@ export const placeAddresses: Record<string, string> = {
 };
 
 export const threeKingsMeetingPoint = 'QXRP+3WX, Prapokklao Road, Si Phum, Mueang Chiang Mai, Chiang Mai 50200, Thailand';
+
+const addressWords: [string, string, string][] = [
+  ['Ratchadamnoen Road (Tha Phae Gate to Wat Phra Singh)', 'ถนนราชดำเนิน (ประตูท่าแพถึงวัดพระสิงห์)', '拉差丹嫩路（塔佩门至帕辛寺）'],
+  ['Ratchaphakhinai Road', 'ถนนราชภาคินัย', '拉差帕金奈路'],
+  ['Ratchadamnoen Road', 'ถนนราชดำเนิน', '拉差丹嫩路'],
+  ['Inthawarorot Road', 'ถนนอินทวโรรส', '因塔瓦洛洛路'],
+  ['Samlan Road', 'ถนนสามล้าน', '三兰路'],
+  ['Sam Lan Road', 'ถนนสามล้าน', '三兰路'],
+  ['Arak Road', 'ถนนอารักษ์', '阿拉克路'],
+  ['Phra Pok Klao Road', 'ถนนพระปกเกล้า', '帕波克劳路'],
+  ['Prapokklao Road', 'ถนนพระปกเกล้า', '帕波克劳路'],
+  ['Si Phum Road', 'ถนนศรีภูมิ', '西蓬路'],
+  ['Manee Nopparat Road', 'ถนนมณีนพรัตน์', '玛尼诺帕拉特路'],
+  ['Superhighway', 'ถนนซูเปอร์ไฮเวย์', '清迈—南邦公路'],
+  ['Tha Phae Road', 'ถนนท่าแพ', '塔佩路'],
+  ['Loi Kroh Road', 'ถนนลอยเคราะห์', '洛克路'],
+  ['Praisanai Road', 'ถนนไปรษณีย์', '邮政路'],
+  ['Charoen Rat Road', 'ถนนเจริญราษฎร์', '查伦拉特路'],
+  ['Bumrung Buri Road', 'ถนนบำรุงบุรี', '班荣布里路'],
+  ['Suthep Road', 'ถนนสุเทพ', '素贴路'],
+  ['Wichayanon Road', 'ถนนวิชยานนท์', '威差亚农路'],
+  ['Chang Khlan Road', 'ถนนช้างคลาน', '昌康路'],
+  ['Chang Phueak', 'ช้างเผือก', '昌普厄克区'],
+  ['Chang Khlan', 'ช้างคลาน', '昌康区'],
+  ['Chang Moi', 'ช้างม่อย', '昌莫伊区'],
+  ['Ping River', 'แม่น้ำปิง', '滨河'],
+  ['Wat Ket', 'วัดเกต', '瓦盖区'],
+  ['Si Phum', 'ศรีภูมิ', '西蓬区'],
+  ['Phra Sing', 'พระสิงห์', '帕辛区'],
+  ['Su Thep', 'สุเทพ', '素贴区'],
+  ['Mueang Chiang Mai', 'อำเภอเมืองเชียงใหม่', '清迈府治县'],
+  ['Chiang Mai', 'เชียงใหม่', '清迈'],
+  ['Thailand', 'ประเทศไทย', '泰国'],
+];
+
+export function localizeAddress(text: string, lang: 'en' | 'th' | 'zh') {
+  if (lang === 'en') return text;
+  return addressWords.reduce((value, [en, th, zh]) => value.replaceAll(en, lang === 'th' ? th : zh), text);
+}
