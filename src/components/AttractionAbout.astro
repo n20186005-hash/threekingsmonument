@@ -1,0 +1,46 @@
+---
+import type { Lang } from '../i18n/ui';
+
+const { lang, name, slug, context } = Astro.props as {
+  lang: Lang;
+  name: string;
+  slug: string;
+  context: string;
+};
+
+const municipality = 'https://www.cmcity.go.th/';
+const isPark = slug === 'nong-buak-hard-park';
+const isBridge = slug.endsWith('-bridge');
+const copy = {
+  en: {
+    heading: `About ${name}`,
+    park: 'Chiang Mai Municipality maintains the park through its public parks section, which looks after the grounds and public facilities.',
+    bridge: 'Chiang Mai Municipality lists this crossing in its public bridge inventory and provides a municipal service for bridge repairs.',
+    temple: `The monastic community at ${name} oversees worship and day-to-day access. Follow the directions given at the hall during services.`,
+    source: 'Municipal information',
+  },
+  th: {
+    heading: `เกี่ยวกับ${name}`,
+    park: 'ฝ่ายสวนสาธารณะของเทศบาลนครเชียงใหม่ดูแลพื้นที่และสิ่งอำนวยความสะดวกของสวนแห่งนี้',
+    bridge: 'เทศบาลนครเชียงใหม่ระบุสะพานแห่งนี้ในบัญชีสะพานสาธารณะ และรับแจ้งซ่อมแซมสะพานผ่านบริการของเทศบาล',
+    temple: `คณะสงฆ์ของ${name}ดูแลการประกอบศาสนกิจและการเข้าชมในแต่ละวัน ช่วงประกอบพิธีให้ปฏิบัติตามคำแนะนำหน้าวิหาร`,
+    source: 'ข้อมูลเทศบาล',
+  },
+  zh: {
+    heading: `关于${name}`,
+    park: '清迈市政府的公共公园部门负责维护这座公园的园地与公共设施。',
+    bridge: '清迈市政府将这座桥列入市区公共桥梁名录，并设有桥梁报修服务。',
+    temple: `${name}的僧团负责宗教活动与日常访客出入。遇到法会或诵经，请按殿前指引参观。`,
+    source: '清迈市政资料',
+  },
+}[lang];
+const source = isPark
+  ? `${municipality}data/content/2023/19837/pdf/bcdinstwxz58.pdf#page=188`
+  : `${municipality}data/content/2023/16970/pdf/bgjkmprsu124.pdf#page=24`;
+---
+<section id="about-attraction" class="bg-amber-50 rounded-2xl p-7" aria-labelledby="about-attraction-title">
+  <h2 id="about-attraction-title" class="text-2xl font-bold mb-3">{copy.heading}</h2>
+  <p>{isPark ? copy.park : isBridge ? copy.bridge : copy.temple}</p>
+  <p class="mt-3">{context}</p>
+  {(isPark || isBridge) && <a class="underline text-amber-800" href={source}>{copy.source}</a>}
+</section>

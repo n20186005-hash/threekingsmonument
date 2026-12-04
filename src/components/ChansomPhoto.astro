@@ -1,0 +1,13 @@
+---
+import type { Lang } from '../i18n/ui';
+const { lang } = Astro.props as { lang: Lang };
+const caption = {
+  en: 'Chansom Memorial Bridge after reconstruction, photographed in 2020',
+  th: 'สะพานจันทร์สมอนุสรณ์หลังสร้างใหม่ ภาพถ่ายปี 2020',
+  zh: '重建后的占颂纪念桥，摄于 2020 年',
+}[lang];
+---
+<figure class="mt-6">
+  <img src="/explore/chansom-memorial-bridge-2020.jpg" alt={caption} loading="lazy" class="w-full max-h-[470px] object-cover rounded-xl" />
+  <figcaption class="text-sm text-slate-500 mt-2">{caption} · <a class="underline" href="https://commons.wikimedia.org/wiki/File:Chansom_Memorial_Bridge.jpg">Supanut Arunoprayote</a></figcaption>
+</figure>

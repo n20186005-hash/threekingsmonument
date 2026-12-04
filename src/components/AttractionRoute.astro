@@ -1,0 +1,41 @@
+---
+import type { Lang } from '../i18n/ui';
+import { expansion } from '../data/expansion';
+import { thTranslations, zhTranslations } from '../data/translated';
+import { routeAnchor } from '../data/visitRoutes';
+
+const { lang, name, slug, focus } = Astro.props as { lang: Lang; name: string; slug: string; focus: string };
+const anchor = routeAnchor(slug);
+const pin = expansion.find(item => item.slug === anchor);
+const pinName = pin && (lang === 'en' ? pin.name : (lang === 'th' ? thTranslations : zhTranslations)[pin.slug].name);
+const link = pin && `/${lang}/explore/${pin.slug}/`;
+const bus = slug === 'wat-chet-yot';
+const labels = {
+  en: {
+    heading: 'Walking route and local transport',
+    origin: bus ? 'Take a red songthaew from the north side of the Old City. Show the driver the temple pin and ask to be dropped off on the entrance side.' : `On foot, use the map to reach ${name} from Three Kings Square. If you take a red songthaew or tuk-tuk, show the driver the destination pin and agree on the fare before leaving.`,
+    next: 'Continue the walk at',
+    off: 'Pair the trip with',
+  },
+  th: {
+    heading: 'เส้นทางเดินและการเดินทาง',
+    origin: bus ? 'นั่งรถแดงจากด้านเหนือของเมืองเก่า แสดงจุดวัดให้คนขับและขอลงฝั่งเดียวกับทางเข้า' : `เดินจากลานสามกษัตริย์ไป${name}ตามแผนที่ หากนั่งรถแดงหรือตุ๊กตุ๊ก ให้แสดงจุดหมายและตกลงค่าโดยสารก่อนออกเดินทาง`,
+    next: 'เดินเที่ยวต่อที่',
+    off: 'จัดเที่ยวร่วมกับ',
+  },
+  zh: {
+    heading: '步行路线和当地交通',
+    origin: bus ? '从古城北侧搭红色双条车，向司机出示寺院点位，请在入口同侧下车。' : `从三王广场步行前往${name}，沿专属地图到入口。搭红色双条车或嘟嘟车时，先向司机出示景点点位并谈好车费。`,
+    next: '步行还可串游',
+    off: '可安排在同一趟行程的地点',
+  },
+}[lang];
+---
+<section>
+  <h2 class="text-2xl font-bold mb-3">{labels.heading}</h2>
+  <ol class="list-decimal ml-6 space-y-3">
+    <li>{labels.origin}</li>
+    <li>{focus}</li>
+    {link && <li>{bus ? labels.off : labels.next} <a class="underline text-amber-800" href={link}>{pinName}</a></li>}
+  </ol>
+</section>
