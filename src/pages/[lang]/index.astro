@@ -1,7 +1,5 @@
 ---
-import { getI18n, defaultLang, languagesList } from '../../i18n/ui';
-import type { Lang } from '../../i18n/ui';
-import { getWeather } from '../../lib/weather';
+import { getI18n, languagesList } from '../../i18n/ui';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import Hero from '../../components/Hero.astro';
@@ -25,9 +23,9 @@ import Footer from '../../components/Footer.astro';
 import { thTranslations, zhTranslations } from '../../data/translated';
 import { expansion } from '../../data/expansion';
 
-const requested = Astro.params.lang;
-if (!requested || !languagesList.includes(requested as Lang)) {
-  return Astro.redirect(`/${defaultLang}/`, 302);
+export const prerender = true;
+export function getStaticPaths() {
+  return languagesList.map((lang) => ({ params: { lang } }));
 }
 
 const { lang, messages } = await getI18n(Astro.url);
@@ -38,8 +36,6 @@ const nearbySlugs = ['wat-inthakhin-sadue-mueang', 'wat-duang-di', 'wat-muen-lar
 const nearbyPicks = nearbySlugs.flatMap(slug => expansion.filter(item => item.slug === slug));
 const localized = lang === 'th' ? thTranslations : zhTranslations;
 
-// One snapshot per request, shared by the hero strip and the forecast section.
-const weather = await getWeather();
 ---
 
 <BaseLayout
@@ -51,7 +47,7 @@ const weather = await getWeather();
 >
   <Header lang={lang} messages={messages} />
   <main>
-    <Hero lang={lang} messages={messages} weather={weather} />
+    <Hero lang={lang} messages={messages} />
     <section aria-label={lang === 'zh' ? '周边游览入口' : lang === 'th' ? 'เที่ยวชมสถานที่ใกล้เคียง' : 'Nearby visitor guides'} class="bg-teakDeep border-t border-gold/25">
       <div class="max-w-7xl mx-auto px-5 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
@@ -65,7 +61,7 @@ const weather = await getWeather();
     <SundayStatus messages={messages} />
     <About messages={messages} />
     <Stories messages={messages} />
-    <Weather lang={lang} messages={messages} weather={weather} />
+    <Weather lang={lang} messages={messages} />
     <History messages={messages} />
     <Landmarks lang={lang} messages={messages} />
     <Seasons messages={messages} />

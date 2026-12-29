@@ -53,10 +53,7 @@ const doc = (messages.legal as any)[type];
           ))}
         </div>
         <p class="mt-6 text-sm text-teak/60">{doc.consent}</p>
-        <div class="mt-6 flex gap-3">
-          <button type="button" class="rounded-full bg-teak px-5 py-2 text-sm font-medium text-ivory">{doc.save}</button>
-          <button type="button" class="rounded-full border border-teak/30 px-5 py-2 text-sm text-teak/80">{doc.rejectAll}</button>
-        </div>
+        <a class="mt-6 inline-block underline" href={`/${lang}/privacy-policy/`}>{messages.legal.privacy.title}</a>
       </>
     )}
   </main>

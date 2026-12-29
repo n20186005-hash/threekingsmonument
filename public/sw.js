@@ -1,5 +1,5 @@
 /* Three Kings Monument — minimal PWA service worker (offline shell + runtime cache) */
-const CACHE = 'tkm-v1';
+const CACHE = 'tkm-v2';
 const PRECACHE = ['/', '/th/', '/en/', '/zh/', '/manifest.webmanifest', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
@@ -16,7 +16,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k === 'tkm-v1').map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });

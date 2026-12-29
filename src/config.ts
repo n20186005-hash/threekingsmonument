@@ -109,7 +109,7 @@ export const siteConfig = {
   govtTourismUrl: 'https://www.tourismthailand.org',
 
   // Real coordinates — verified against the official Google Maps listing
-  // (18.7902317 N, 98.9873528 E). Used by the live weather API, the JSON-LD
+  // (18.7902317 N, 98.9873528 E). Used by the JSON-LD
   // `geo` block and the geo.position / ICBM meta tags, so all three agree.
   coords: {
     lat: 18.7902,

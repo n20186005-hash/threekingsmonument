@@ -25,6 +25,7 @@ const visitor = visitorFacts[item.slug];
 const context = expandedContext[item.slug]?.["en"];
 const viewpoint = expandedViewpoints[item.slug]?.["en"] ?? item.photo;
 const address = item.kind === 'place' ? placeAddresses[item.slug] : threeKingsMeetingPoint;
+const routePhoto = otherPhotoSources[item.slug];
 const image = item.kind === 'place' ? `/explore/${otherPhotoSources[item.slug]?.file ?? `${item.slug}.jpg`}` : '/gallery/three-kings-monument-1.jpg';
 const availableImage = item.kind !== 'place' || Boolean(photoSources[item.slug] || otherPhotoSources[item.slug]);
 const photoSource = photoSources[item.slug] ? `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(photoSources[item.slug].replaceAll(' ', '_'))}` : otherPhotoSources[item.slug]?.source;
@@ -66,7 +67,11 @@ const schema = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', it
     <article class="max-w-5xl mx-auto px-5 py-12 space-y-10 leading-8">
       {context && <AttractionAbout lang={"en"} name={item.name} slug={item.slug} context={context} />}
       <section><h2 class="text-2xl font-bold mb-3">Discover {item.name}</h2><p>{item.focus}</p>
-        {availableImage && <figure class="mt-6"><img src={image} alt={item.kind === 'place' ? `${item.name}, Chiang Mai — location-specific photograph` : 'Three Kings Monument in Chiang Mai'} loading="lazy" class="w-full max-h-[470px] object-cover rounded-xl"/><figcaption class="text-sm text-slate-500 mt-2">{item.kind === 'place' ? `${item.name} — photograph of the named attraction` : 'Three Kings Monument — starting point for this guide'} {photoSource && <a class="underline" href={photoSource} target="_blank" rel="noopener noreferrer">Photo source</a>}</figcaption></figure>}
+        {availableImage && <figure class="mt-6"><img src={image} alt={routePhoto?.caption['en'] ?? (item.kind === 'place' ? `${item.name}, Chiang Mai — location-specific photograph` : 'Three Kings Monument in Chiang Mai')} loading="lazy" class="w-full max-h-[470px] object-cover rounded-xl"/><figcaption class="text-sm text-slate-500 mt-2">{routePhoto ? (
+          <span>
+            {routePhoto.caption['en']} · {routePhoto.author} · <a class="underline" href={routePhoto.licenseUrl}>{routePhoto.license}</a> · <a class="underline" href={routePhoto.source}>Wikimedia Commons · {routePhoto.title}</a> · Resized and recompressed under the same license.
+          </span>
+        ) : (<>{item.kind === 'place' ? `${item.name} — photograph of the named attraction` : <a class="underline" href="/en/sources/#photo-1">Three Kings Monument — starting point for this guide · Photo credit</a>} {photoSource && <a class="underline" href={photoSource} target="_blank" rel="noopener noreferrer">Photo source</a>}</>)}</figcaption></figure>}
         {item.slug === "chansom-memorial-bridge" && <ChansomPhoto lang={"en"} />}
       </section>
       <section class="grid md:grid-cols-2 gap-5"><div class="rounded-xl border p-6"><h2 class="text-xl font-bold mb-3">Visit tips</h2><p>{item.visit}</p></div><div class="rounded-xl border p-6"><h2 class="text-xl font-bold mb-3">Distinctive highlights</h2><p>{details?.architecture ?? item.focus}</p></div></section>

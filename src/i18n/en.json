@@ -123,13 +123,9 @@
     "rating": "4.3",
     "reviewCount": "9,112",
     "reviewSource": "Rating and review count synced from Google Maps user reviews · November 2026 · See all reviews on Google Maps ↗",
-    "liveWeather": "Live Weather",
-    "liveSunset": "Sunset",
-    "loading": "Loading live data from the monument's real coordinates…",
-    "weatherError": "Unable to load live weather data right now",
     "plannerEyebrow": "— Light of the Day —",
-    "plannerTitle": "Sunset & Blue Hour",
-    "plannerNote": "Calculated from the monument's real coordinates to help you plan photos and avoid the harsh midday sun.",
+    "plannerTitle": "Light and crowds",
+    "plannerNote": "Use these local times as a guide. Light and visitor numbers vary by season.",
     "goldenHourLabel": "Golden Hour",
     "crowdWarningLabel": "Crowd Warning",
     "crowdAfter": "Evenings & Sundays",
@@ -316,21 +312,22 @@
     "intro": "A photographic collection of the Three Kings Monument in Chiang Mai's old city.",
     "historicalNote": "The bronze monument stands in an open square in front of the City Arts & Cultural Centre.",
     "viewLocation": "View on Google Maps ↗",
-    "credits": "Photos used for non-profit educational purposes.",
-    "imageCopyright": "Image rights: all images displayed on this website remain the property and copyright of their original photographers.",
+    "credits": "The monument photographs come from Wikimedia Commons. These JPEGs were resized and recompressed for the web. Each version retains the terms linked below.",
+    "imageCopyright": "Photographers retain their rights except where they have released their work into the public domain. See the individual credits and licenses below.",
     "alts": [
-      "Wide view of the Three Kings Monument",
-      "Bronze statues of the three kings",
-      "Open square in front of the monument",
-      "Detail of a king's face",
-      "Visitors photographing the monument",
-      "Monument in the evening",
-      "Golden sunset light",
-      "Old City backdrop",
-      "Public ceremony or event",
-      "Close-up of the sculpture",
-      "The monument in a public square",
-      "Scenery around the monument"
+      "Three kings framed by the gable of the City Arts & Cultural Centre",
+      "Yellow sashes on the bronze figures",
+      "View across the paved square in 2009",
+      "Colourful sashes and the Thai flag",
+      "Group gathered by the pedestal",
+      "Evening lights on the square",
+      "Bronze statues lit at night",
+      "Green and white ribbons above flowering shrubs",
+      "The monument in shadow across the square",
+      "Low-angle view of the kings against the sky",
+      "Three figures above the inscription panels",
+      "The statues in front of the red roof",
+      "Wide view along the centre of the square"
     ]
   },
   "reviews": {
@@ -397,7 +394,7 @@
     "reviewNote": "Synced from Google Maps user reviews, sync date November 2026; copyright belongs to the original authors and Google Maps.",
     "reviewLink": "See all reviews on Google Maps",
     "imageRightsTitle": "Image rights",
-    "imageRights": "Image rights: all images displayed on this website remain the property and copyright of their original photographers.",
+    "imageRights": "Photographers retain their rights except where they have released their work into the public domain. See the individual credits and licenses below.",
     "govtTitle": "Official tourism portal",
     "govtNote": "For official updates and regional tourism information, visit",
     "govtLink": "Thailand / Chiang Mai Official Tourism Portal"
@@ -429,26 +426,35 @@
       { "title": "Wikipedia: Three Kings Monument", "meta": "Open encyclopaedia overview." }
     ],
     "disclaimerLead": "This site is a public educational guide, not an official channel.",
-    "unofficial": "Independent non-profit project: this is an independent, non-profit visitor-information project with no affiliation to any official or government body.",
+    "unofficial": "Independent visitor guide with no affiliation to any official or government body.",
     "dataSource": "Data source: attraction information references the Tourism Authority of Thailand, Wikipedia and other public sources, without commercial endorsement.",
-    "copyright": "© 2026 Three Kings Monument — Independent non-profit educational guide.",
+    "copyright": "© 2026 Three Kings Monument — Independent visitor guide.",
     "privacy": "Privacy Policy",
     "terms": "Terms of Service",
     "cookies": "Cookie Settings",
-    "transparencyTitle": "Transparency & Public Benefit",
-    "transparency": "This site operates as an independent, non-profit educational resource, sharing Lanna history with the public.",
-    "imageCopyright": "Image rights: all images displayed on this website remain the property and copyright of their original photographers.",
+    "transparencyTitle": "Editorial independence",
+    "transparency": "This independent guide shares Lanna history. Advertising may help fund the site.",
+    "imageCopyright": "Photographers retain their rights except where they have released their work into the public domain. See the individual credits and licenses below.",
     "reviewSyncTag": "Reviews · synced November 2026",
     "reviewSyncNote": "Synced from Google Maps user reviews, sync date November 2026; copyright belongs to the original authors and Google Maps."
   },
   "legal": {
     "privacy": {
       "title": "Privacy Policy",
-      "updated": "Last updated: January 2026",
+      "updated": "Last updated: December 2026",
       "sections": [
-        { "h": "Information We Collect", "p": "We do not collect any personally identifiable visitor information." },
-        { "h": "Cookies", "p": "We use cookies only to remember your chosen language and theme settings." },
-        { "h": "Contact Us", "p": "If you have questions about this policy, reach us via the contact details on the homepage." }
+        {
+          "h": "Visits and analytics",
+          "p": "Your browser sends network and request details to our hosting provider. Google Analytics 4 loads on page visits and may use cookies and device identifiers to measure page views and interactions."
+        },
+        {
+          "h": "Weather and external links",
+          "p": "No weather service is contacted automatically. Opening the forecast sends a request to the Thai Meteorological Department. Google Fonts may load when you visit. External sites apply their own privacy policies."
+        },
+        {
+          "h": "Browser storage",
+          "p": "The service worker may store pages and images on your device for offline use. The root address opens the Thai homepage."
+        }
       ]
     },
     "terms": {
@@ -461,16 +467,24 @@
       ]
     },
     "cookies": {
-      "title": "Cookie Settings",
-      "updated": "Last updated: January 2026",
-      "intro": "We use cookies to remember your settings; please choose the categories you accept below.",
+      "title": "Cookies and browser storage",
+      "updated": "Last updated: December 2026",
+      "intro": "Use your browser settings to block cookies or clear stored site data. This page does not change those settings.",
       "categories": [
-        { "h": "Essential", "p": "These cookies are required for the website to function.", "sub": "Used for language and theme settings", "subStatus": "Always on", "active": true },
-        { "h": "Analytics", "p": "Help us understand site usage anonymously.", "sub": "Not shared with third parties", "subStatus": "Off", "active": false }
+        {
+          "h": "Analytics",
+          "p": "Your browser sends network and request details to our hosting provider. Google Analytics 4 loads on page visits and may use cookies and device identifiers to measure page views and interactions.",
+          "status": "Loads on visit",
+          "active": true
+        },
+        {
+          "h": "Offline pages",
+          "p": "The service worker may store pages and images on your device for offline use. The root address opens the Thai homepage.",
+          "status": "Local cache",
+          "active": true
+        }
       ],
-      "consent": "After selecting 'Save Settings', data is stored in your browser.",
-      "save": "Save Settings",
-      "rejectAll": "Reject All"
+      "consent": "See the privacy policy for details about external services."
     }
   }
 }

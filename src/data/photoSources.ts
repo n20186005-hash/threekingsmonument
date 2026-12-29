@@ -45,7 +45,33 @@ export const photoSources: Record<string, string> = {
   'wat-buppharam': 'Wat Buppharam, Chiang Mai.jpg',
   'chiang-mai-night-bazaar': 'Chiang Mai Night Bazaar.jpg',
 };
-export const otherPhotoSources: Record<string, { file: string; source: string }> = {
-  'chiang-mai-historical-centre': { file: 'chiang-mai-historical-centre.webp', source: 'https://mindtrip.ai/attraction/chiang-mai/chiang-mai-historical-centre/at-dUIBf7bL' },
-  'chiang-mai-gate-market': { file: 'chiang-mai-gate-market.jpg', source: 'https://www.getyourguide.com/chiang-mai-gate-market-l228704/' },
+// Context photos show landmarks on the walk, not the market or museum interior.
+export const otherPhotoSources: Record<string, {
+  file: string; title: string; source: string; author: string; license: string;
+  licenseUrl: string; caption: Record<'en' | 'zh' | 'th', string>;
+}> = {
+  'chiang-mai-historical-centre': {
+    file: 'arts-centre-square-night.jpg',
+    title: 'Chiang Mai - Chiang Mai City Art and Cultural Center - 0010.jpg',
+    source: 'https://commons.wikimedia.org/wiki/File:Chiang_Mai_-_Chiang_Mai_City_Art_and_Cultural_Center_-_0010.jpg',
+    author: '© Stefan Fussan', license: 'CC BY-SA 3.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/legalcode',
+    caption: {
+      en: 'The City Arts & Cultural Centre and the Three Kings Monument at night. The square is the starting point for the walk to the Historical Centre.',
+      zh: '夜色中的清迈市文化艺术中心和三王纪念碑。从这座广场可步行前往清迈历史中心。',
+      th: 'หอศิลปวัฒนธรรมเมืองเชียงใหม่และอนุสาวรีย์สามกษัตริย์ยามค่ำคืน ลานนี้เป็นจุดเริ่มต้นเดินไปหอประวัติศาสตร์เมืองเชียงใหม่',
+    },
+  },
+  'chiang-mai-gate-market': {
+    file: 'chiang-mai-gate-approach.jpg',
+    title: 'Chiang Mai Gate.jpg',
+    source: 'https://commons.wikimedia.org/wiki/File:Chiang_Mai_Gate.jpg',
+    author: 'Christophe95', license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    caption: {
+      en: 'The road between the brick walls of Chiang Mai Gate, a landmark on the way to the nearby market.',
+      zh: '穿过清迈门砖墙之间的道路。清迈门是前往附近市场的地标。',
+      th: 'ถนนระหว่างกำแพงอิฐที่ประตูเชียงใหม่ จุดสังเกตบนทางไปตลาดประตูเชียงใหม่ที่อยู่ใกล้กัน',
+    },
+  },
 };

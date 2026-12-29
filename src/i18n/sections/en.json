@@ -1,57 +1,16 @@
 {
   "weather": {
-    "label": "— 04 · Live Conditions —",
-    "heading": "Live Weather & 7-Day Outlook",
-    "intro": "Conditions on the square right now and for the week ahead, so you can time the walk, the light and the water breaks before you set out.",
-    "setting": "Site environment: an inland urban heritage plaza. There is no sea or tide, no snow or ice and no canyon or river rafting, so the guidance below focuses on how the heat actually feels, how hard the rain is and how strong the sun is.",
-    "now": "Right now on the square",
-    "feelsLike": "Feels like",
-    "humidity": "Humidity",
-    "wind": "Wind",
-    "gust": "Gusts",
-    "rain": "Rain today",
-    "uv": "UV index",
-    "sunrise": "Sunrise",
-    "sunset": "Sunset",
-    "updated": "Updated",
-    "outlook": "Next 7 days",
-    "high": "High",
-    "low": "Low",
-    "rainChance": "Rain chance",
-    "rainNext": "Rain chance, next 12 h",
-    "weekdays": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
-    "adviceTitle": "What to do today",
+    "label": "— 04 · Weather —",
+    "heading": "Chiang Mai forecast",
+    "intro": "Check the Thai Meteorological Department (TMD) forecast before you leave.",
+    "setting": "The square has little shade. Paving can feel especially hot around noon.",
+    "forecastLink": "Open the official TMD forecast",
+    "disclosure": "The forecast opens on the TMD website. This guide does not display live readings.",
+    "visitTip": "Walk early for softer light. If rain is forecast, allow extra time on wet paving and check museum opening hours before planning an indoor stop.",
     "tabs": {
       "wear": "What to wear",
       "plan": "How to plan the visit",
       "gear": "What to bring"
-    },
-    "riskTitle": "Weather risks",
-    "riskBadge": "Heads up",
-    "calmTitle": "No weather risk expected",
-    "calm": "Nothing in the current conditions or the next 12 hours needs special caution — a normal visit works.",
-    "noteTitle": "About that rain chance",
-    "note": "A {p}% rain chance means rain is possible somewhere in that window, not that it will definitely rain. The higher the number, the more an umbrella earns its place in the bag.",
-    "wear": {
-      "hot": "Hot and bright — light, breathable short sleeves and quick-dry trousers, in pale colours that reflect the sun. The paving radiates heat, so midday on the square feels hotter than the reading.",
-      "hotHumid": "Hot and humid — go for quick-dry, breathable fabrics and avoid anything heavy or tight. Air-conditioned galleries feel cold after the heat, so a thin layer helps.",
-      "rainy": "Rain about — a water-resistant or quick-dry jacket, and skip long trousers that drag. Pick shoes with real tread; wet stone is slippery.",
-      "bigSwing": "A wide gap between day and night — dress in layers: short sleeves by day, a light jacket or shawl for the early morning and after dark.",
-      "cold": "Cold for Chiang Mai — a proper jacket plus a scarf, and something for your hands if you plan to linger on the square at dawn.",
-      "cool": "Cool and comfortable — long sleeves or a light jacket is about right, with one more layer before sunrise and after sunset.",
-      "windy": "Breezy to windy — wear something that sits close to the body, and skip loose hems and long skirts that catch the wind.",
-      "mild": "Mild and easy — ordinary light clothing, plus one removable layer for the cooler ends of the day."
-    },
-    "plan": {
-      "storm": "Thunderstorms around: move indoors now and stay clear of the trees, flagpoles and the open moat edge. Open-air plans are better moved to another day.",
-      "rainHeavy": "Heavy rain: skip open-air sightseeing and head for the indoor galleries and exhibition spaces. The moat walk and the open square are best left for later.",
-      "rainLight": "Showers about: the stone paving and the moat kerb get slick, so keep open-air stops short — or use the indoor galleries if you want to linger.",
-      "fog": "Low visibility: views across the square are cut down and the mountain road toward Doi Suthep may be worth postponing. Drive slowly if you are heading out of town.",
-      "clearHot": "Clear but hot at midday: come early or after 17:00, and move into the galleries through the middle of the day — the paving radiates heat and feels hotter than the forecast.",
-      "clear": "Clear and good for being outside: the square and the moat walk take a long, slow visit, and the bronze looks best at sunrise and sunset.",
-      "cloudy": "Soft, even light — ideal for photography and for a long walk with none of the glare, and the paving stays cooler underfoot.",
-      "windy": "Windy: long open-air stops get uncomfortable and gusts can affect viewpoints nearby, so keep hold of hats and loose items.",
-      "mild": "Settled weather — a normal-paced visit to the square and the surrounding temple streets works well."
     },
     "gear": {
       "umbrella": "Compact umbrella",
@@ -67,29 +26,6 @@
       "towel": "Quick-dry towel or handkerchief",
       "shoes": "Shoes with grip",
       "drybag": "Dry bag for camera and phone"
-    },
-    "risk": {
-      "storm": "Lightning risk: the square is open ground. Go indoors at the first thunder — do not shelter under the big trees or along the moat.",
-      "heavyRain": "Heavy rain risk: short, intense downpours raise the moat quickly and make the walks slick. Stay away from the water's edge and low-lying paths.",
-      "strongWind": "Wind risk: gusts are strong. Keep clear of signage, temporary stalls and tall trees, and watch for falling debris.",
-      "heat": "Heat risk: the apparent temperature is very high. Long exposure at midday can lead to heat exhaustion — cut outdoor time and keep drinking water.",
-      "cold": "Cold risk: early-morning temperatures are low. If you plan to stay on the square, dress for it.",
-      "lowVisibility": "Low-visibility risk: mountain roads and viewpoints nearby are affected. Slow down and use fog lamps if driving.",
-      "uv": "Extreme UV risk: the UV index is at the top of the scale and skin can burn quickly. Use shade properly and cover up."
-    },
-    "unavailable": "Conditions are being refreshed. Read the sky, keep to the shade and carry water.",
-    "units": { "wind": "km/h", "rain": "mm" },
-    "codes": {
-      "clear": "Clear sky",
-      "mainlyClear": "Mainly clear",
-      "partlyCloudy": "Partly cloudy",
-      "overcast": "Overcast",
-      "fog": "Fog",
-      "drizzle": "Drizzle",
-      "rain": "Rain",
-      "showers": "Rain showers",
-      "storm": "Thunderstorm",
-      "snow": "Snow"
     }
   },
 
@@ -226,7 +162,7 @@
     "label": "— 09 · Visitor Services —",
     "heading": "Visitor Services & Surroundings",
     "intro": "What is available around the square, described by type of service rather than by name. Times are walking times from the monument.",
-    "neutrality": "The Three Kings Monument is an open public square and has no dedicated visitor facilities of its own. This section lists the types of service you will find nearby. As a non-profit educational guide we do not name, rank or endorse individual businesses, and nothing here is paid placement.",
+    "neutrality": "The Three Kings Monument is an open public square and has no dedicated visitor facilities of its own. This section lists the types of service you will find nearby. As an independent guide we do not name, rank or endorse individual businesses, and nothing here is paid placement.",
     "items": [
       {
         "name": "Toilets",
@@ -340,7 +276,7 @@
       }
     ],
     "pledgeTitle": "Editorial policy",
-    "pledge": "This site is an independent, non-profit educational project about a single public monument. We publish no advertising and accept no payment for mentions; we do not name or rank surrounding businesses; historical statements are attributed to the published sources listed in the references section, and legends are labelled as legends. The information here is general guidance only and does not replace official notices from the Thai authorities."
+    "pledge": "This independent guide covers a single public monument. Advertising may support the site. We accept no payment for editorial mentions. We do not name or rank surrounding businesses; historical statements are attributed to the published sources listed in the references section, and legends are labelled as legends. The information here is general guidance only and does not replace official notices from the Thai authorities."
   },
 
   "stories": {

@@ -1,16 +1,14 @@
 ---
 import { siteConfig } from '../config';
-import { getWeather, clock } from '../lib/weather';
+import { forecastUrl } from '../lib/weather';
 import type { Lang } from '../i18n/ui';
 import WeatherIcon from './WeatherIcon.astro';
 
 interface Props {
   lang: Lang;
   messages: Record<string, any>;
-  /** Shared snapshot from the page; fetched here only as a fallback. */
-  weather?: Awaited<ReturnType<typeof getWeather>>;
 }
-const { lang, messages, weather = null } = Astro.props;
+const { lang, messages } = Astro.props;
 const hero = messages.hero;
 
 const main = hero.titleMain as string;
@@ -21,12 +19,8 @@ const mapsUrl = siteConfig.mapsUrl;
 const coordsLabel = siteConfig.coords.label[lang];
 // 主视觉图 Alt 语义绑定 — 实体全称 + 城市 + 国家
 const entity = siteConfig.entity;
-const heroAlt = `${entity.fullName[lang]} - Main view in ${entity.city[lang]}, ${entity.country[lang]}`;
+const heroAlt = messages.gallery.alts[0];
 
-// Rendered on the server so the browser never calls a weather endpoint itself.
-const snapshot = weather ?? (await getWeather());
-const now = snapshot?.now;
-const today = snapshot?.days[0];
 const w = messages.weather;
 ---
 
@@ -75,40 +69,25 @@ const w = messages.weather;
       </a>
     </div>
 
-    <!-- live conditions + light planner -->
+    <!-- official forecast + light planner -->
     <div class="lg:col-span-5">
       <div class="rounded-2xl bg-teak/55 backdrop-blur-md border border-gold/25 p-5 text-ivory shadow-2xl">
-        {now && today ? (
-          <div>
+        <div>
             <div class="flex items-center justify-between">
-              <span class="text-ivory/70 text-sm">{hero.liveWeather}</span>
-              <WeatherIcon group={now.group} isDay={now.isDay} class="w-8 h-8 text-goldBright" />
+              <span class="text-ivory/70 text-sm">{w.heading}</span>
+              <WeatherIcon group="partlyCloudy" class="w-8 h-8 text-goldBright" />
             </div>
-            <div class="mt-1 flex items-end gap-3">
-              <span class="font-display text-5xl font-semibold text-goldBright">{now.temperature}°</span>
-              <div class="pb-1">
-                <div class="text-sm">{w.codes[now.group]}</div>
-                <div class="text-xs text-ivory/60">
-                  {w.feelsLike} {now.feelsLike}° · {w.wind} {now.wind} {w.units.wind}
-                </div>
-              </div>
-            </div>
-
+            <a class="mt-2 inline-block font-display text-2xl font-semibold text-goldBright hover:underline" href={forecastUrl(lang)} target="_blank" rel="noopener noreferrer">{w.forecastLink} ↗</a>
             <div class="mt-4 pt-4 border-t border-gold/20">
               <p class="font-hand text-gold text-lg">{hero.plannerTitle}</p>
               <p class="text-xs text-ivory/60 mt-0.5">{hero.plannerNote}</p>
               <div class="mt-3 space-y-2 text-sm">
-                <div class="flex justify-between"><span class="text-ivory/70">{hero.goldenHourLabel}</span><span class="font-semibold text-goldBright">07:00 – 08:30</span></div>
-                <div class="flex justify-between"><span class="text-ivory/70">{w.sunrise}</span><span class="font-semibold text-goldBright">{clock(today.sunrise)}</span></div>
-                <div class="flex justify-between"><span class="text-ivory/70">{w.sunset}</span><span class="font-semibold text-goldBright">{clock(today.sunset)}</span></div>
+                <div class="flex justify-between"><span class="text-ivory/70">{hero.arriveLabel}</span><span class="font-semibold text-goldBright">07:00 – 08:30</span></div>
                 <div class="flex justify-between"><span class="text-ivory/70">{hero.crowdWarningLabel}</span><span class="font-semibold text-ivory">{hero.crowdAfter}</span></div>
               </div>
               <p class="text-[11px] text-ivory/50 mt-2">{hero.lightCaption}</p>
             </div>
           </div>
-        ) : (
-          <p class="text-ivory/80 text-sm">{hero.weatherError}</p>
-        )}
       </div>
     </div>
   </div>

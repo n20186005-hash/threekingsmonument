@@ -31,6 +31,7 @@ const practical = item.kind === "place" ? attractionVisit(item.slug, lang) : und
 const displayAddress = localizeAddress(address, lang);
 const displayRoute = localizeAddress(t.route, lang);
 const imageFile = otherPhotoSources[item.slug]?.file ?? `${item.slug}.jpg`;
+const routePhoto = otherPhotoSources[item.slug];
 const image = item.kind === 'place' ? `/explore/${imageFile}` : '/gallery/three-kings-monument-1.jpg';
 const imageSource = photoSources[item.slug] ? `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(photoSources[item.slug].replaceAll(' ', '_'))}` : otherPhotoSources[item.slug]?.source;
 const labels = lang === 'th' ? {
@@ -79,7 +80,11 @@ const faq = practical ? attractionFaqs(lang, practical, { route: displayRoute, f
     <article class="max-w-5xl mx-auto px-5 py-12 space-y-10 leading-8">
       {context && <AttractionAbout lang={lang} name={t.name} slug={item.slug} context={context} />}
       <section><h2 class="text-2xl font-bold mb-3">{labels.discover} {t.name}</h2><p>{t.focus}</p>
-        <figure class="mt-6"><img src={image} alt={t.name} loading="lazy" class="w-full max-h-[470px] object-cover rounded-xl"/><figcaption class="text-sm text-slate-500 mt-2">{t.name} {imageSource && <a href={imageSource} class="underline" target="_blank" rel="noopener noreferrer">{labels.photoSource}</a>}</figcaption></figure>
+        <figure class="mt-6"><img src={image} alt={routePhoto?.caption[lang] ?? (item.kind === 'place' ? t.name : messages.gallery.alts[0])} loading="lazy" class="w-full max-h-[470px] object-cover rounded-xl"/><figcaption class="text-sm text-slate-500 mt-2">{routePhoto ? (
+          <span>
+            {routePhoto.caption[lang]} · {routePhoto.author} · <a class="underline" href={routePhoto.licenseUrl}>{routePhoto.license}</a> · <a class="underline" href={routePhoto.source}>Wikimedia Commons · {routePhoto.title}</a> · {lang === 'zh' ? '图片经缩放并重新压缩，沿用原许可。' : 'ย่อขนาดและบีบอัดใหม่ภายใต้สัญญาอนุญาตเดิม'}
+          </span>
+        ) : (<>{item.kind === 'place' ? t.name : <a class="underline" href={`/${lang}/sources/#photo-1`}>{messages.gallery.alts[0]} · {labels.photoSource}</a>} {imageSource && <a href={imageSource} class="underline" target="_blank" rel="noopener noreferrer">{labels.photoSource}</a>}</>)}</figcaption></figure>
         {item.slug === "chansom-memorial-bridge" && <ChansomPhoto lang={lang} />}
       </section>
       <section class="grid md:grid-cols-2 gap-5"><div class="border rounded-xl p-6"><h2 class="text-xl font-bold mb-3">{lang==='th'?'คำแนะนำก่อนเที่ยว':'实用游览建议'}</h2><p>{t.tip}</p></div><div class="border rounded-xl p-6"><h2 class="text-xl font-bold mb-3">{lang==='th'?'จุดเด่นเฉพาะสถานที่':'景点特色与必看细节'}</h2><p>{t.focus}</p></div></section>
